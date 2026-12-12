@@ -22,6 +22,10 @@ class _HomeShellState extends State<HomeShell> {
     meals: widget.store.meals,
     calorieTarget: widget.calorieTarget,
   );
+  late final CalorieHistoryViewModel _history = CalorieHistoryViewModel(
+    meals: widget.store.meals,
+    calorieTarget: widget.calorieTarget,
+  );
   AppTab _tab = AppTab.today;
   var _ready = false;
 
@@ -61,11 +65,68 @@ class _HomeShellState extends State<HomeShell> {
       builder: (context, _) {
         return TodayPage(
           model: _today,
-          onHistory: _ignore,
-          onSeeAll: _ignore,
-          onAddMeal: (_) => _ignore(),
+          onHistory: _openHistory,
+          onSeeAll: _openHistory,
+          onAddMeal: _openQuickAdd,
         );
       },
+    );
+  }
+
+  Future<void> _openQuickAdd(MealSession session) async {
+    final model = LogFoodViewModel(
+      meals: widget.store.meals,
+      favorites: widget.store.favorites,
+      session: session,
+      day: _today.day,
+    );
+    await model.reload();
+    if (!mounted) return;
+    var openFullLog = false;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      barrierColor: AppColors.textPrimary.withValues(alpha: 0.3),
+      builder: (sheetContext) {
+        return QuickAddSheet(
+          model: model,
+          onSeeMore: () {
+            openFullLog = true;
+            Navigator.of(sheetContext).pop();
+          },
+        );
+      },
+    );
+    if (openFullLog && mounted) await _openLogFoodPage(model);
+    await _today.reload();
+  }
+
+  Future<void> _openLogFoodPage(LogFoodViewModel model) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (routeContext) {
+          return LogFoodPage(
+            model: model,
+            onBack: () => Navigator.of(routeContext).pop(),
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void> _openHistory() async {
+    await _history.showFocusedDay();
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (routeContext) {
+          return CalorieHistoryPage(
+            model: _history,
+            onBack: () => Navigator.of(routeContext).pop(),
+          );
+        },
+      ),
     );
   }
 
@@ -73,6 +134,4 @@ class _HomeShellState extends State<HomeShell> {
     if (tab != AppTab.today) return;
     setState(() => _tab = tab);
   }
-
-  void _ignore() {}
 }
