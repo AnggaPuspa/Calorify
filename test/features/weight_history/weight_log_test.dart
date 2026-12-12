@@ -1,5 +1,5 @@
 import 'package:calorify/features/weight_history/weight_history.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('riwayat terurut naik dan latest adalah tanggal terakhir', () {
