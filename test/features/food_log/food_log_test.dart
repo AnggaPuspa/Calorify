@@ -49,7 +49,13 @@ void main() {
       ..add(_meal(id: 'nasi', calories: 100, eatenOn: today));
 
     expect(
-      () => MealEntry(id: ' ', name: '   ', calories: 10, eatenOn: today),
+      () => MealEntry(
+        id: ' ',
+        name: '   ',
+        calories: 10,
+        eatenOn: today,
+        session: MealSession.lunch,
+      ),
       throwsFormatException,
     );
     expect(
@@ -68,7 +74,13 @@ MealEntry _meal({
   required int calories,
   required DateTime eatenOn,
 }) {
-  return MealEntry(id: id, name: 'Nasi', calories: calories, eatenOn: eatenOn);
+  return MealEntry(
+    id: id,
+    name: 'Nasi',
+    calories: calories,
+    eatenOn: eatenOn,
+    session: MealSession.lunch,
+  );
 }
 
 BodyProfile _male() {
