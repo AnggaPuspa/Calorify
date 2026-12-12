@@ -1,4 +1,6 @@
+import 'package:calorify/features/calorie_target/calorie_target.dart';
 import 'package:calorify/features/onboarding/onboarding.dart';
+import 'package:calorify/features/profile/profile.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -24,12 +26,34 @@ void _openPhysicalData(BuildContext context) {
       builder: (routeContext) {
         return PhysicalDataPage(
           onBack: () => Navigator.of(routeContext).pop(),
-          onContinue: _keepPhysicalData,
+          onContinue: (draft) => _openTargetReady(routeContext, draft),
         );
       },
     ),
   );
 }
 
-// Layar aktivitas belum dirakit. Data yang lolos validasi ditahan di sini.
-void _keepPhysicalData(PhysicalDataDraft draft) {}
+void _openTargetReady(BuildContext context, PhysicalDataDraft draft) {
+  // Aktivitas dan tujuan belum dirakit. Sementara memakai sedang + turun berat
+  // supaya angka di layar Target Siap ikut data fisik yang baru diisi.
+  final profile = BodyProfile(
+    sex: draft.sex,
+    ageYears: draft.ageYears,
+    heightCm: draft.heightCm,
+    weightKg: draft.weightKg,
+    activityLevel: ActivityLevel.moderate,
+    goal: CalorieGoal.loseWeight,
+  );
+  final result = CalorieTargetCalculator().calculate(profile);
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (routeContext) {
+        return TargetReadyPage(
+          result: result,
+          onBack: () => Navigator.of(routeContext).pop(),
+          onStartUsing: () {},
+        );
+      },
+    ),
+  );
+}
