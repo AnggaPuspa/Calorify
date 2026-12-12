@@ -4,7 +4,7 @@ import 'package:calorify/features/profile/profile.dart';
 import 'package:calorify/features/weight_history/weight_history.dart';
 import 'package:sqflite/sqflite.dart';
 
-const calorieDatabaseVersion = 1;
+const calorieDatabaseVersion = 2;
 
 class CalorieDatabase {
   CalorieDatabase({required this.path, DatabaseFactory? factory})
@@ -35,6 +35,9 @@ class CalorieDatabase {
           await db.execute(mealCreateSql);
           await db.execute(weightEntryCreateSql);
           await db.execute(favoriteMealCreateSql);
+        },
+        onUpgrade: (db, oldVersion, newVersion) async {
+          if (oldVersion < 2) await db.execute(mealSessionUpgradeSql);
         },
       ),
     );
