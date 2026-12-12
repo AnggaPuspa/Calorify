@@ -112,9 +112,7 @@ class _LaunchGateState extends State<LaunchGate> {
       );
     } on FormatException catch (error) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error.message)),
-      );
+      AppSnack.error(context, error.message);
       return;
     }
     if (!context.mounted) return;
