@@ -31,14 +31,17 @@ class AppStat extends StatelessWidget {
     required this.badge,
     required this.label,
     required this.value,
+    this.stacked = false,
   });
 
   final Widget badge;
   final String label;
   final String value;
+  final bool stacked;
 
   @override
   Widget build(BuildContext context) {
+    if (stacked) return _stack();
     return Row(
       children: [
         badge,
@@ -48,11 +51,23 @@ class AppStat extends StatelessWidget {
     );
   }
 
+  Widget _stack() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        badge,
+        const SizedBox(height: AppSpacing.s12),
+        _copy(),
+      ],
+    );
+  }
+
   Widget _copy() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(label, style: AppTextStyles.subhead()),
+        const SizedBox(height: AppSpacing.s4),
         Text(value, style: AppTextStyles.headline()),
       ],
     );
