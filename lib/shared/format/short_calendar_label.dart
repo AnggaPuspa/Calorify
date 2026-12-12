@@ -23,6 +23,25 @@ const List<String> _monthLabels = [
   'Des',
 ];
 
+const List<String> _fullMonthLabels = [
+  'Januari',
+  'Februari',
+  'Maret',
+  'April',
+  'Mei',
+  'Juni',
+  'Juli',
+  'Agustus',
+  'September',
+  'Oktober',
+  'November',
+  'Desember',
+];
+
 String shortCalendarLabel(DateTime day) {
   return '${_weekdayLabels[day.weekday - 1]}, ${day.day} ${_monthLabels[day.month - 1]}';
+}
+
+String monthYearLabel(DateTime month) {
+  return '${_fullMonthLabels[month.month - 1]} ${month.year}';
 }
