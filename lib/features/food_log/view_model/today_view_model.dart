@@ -1,20 +1,25 @@
-import 'package:calorify/features/food_log/logic/meal_entry.dart';
+import 'package:calorify/features/food_log/logic/meal_session.dart';
+import 'package:calorify/features/food_log/logic/session_calorie_summary.dart';
 import 'package:calorify/features/food_log/storage/meal_repository.dart';
 import 'package:calorify/shared/format/format.dart';
 import 'package:material_ui/material_ui.dart';
 
 class TodayMealRowData {
   const TodayMealRowData({
+    required this.session,
     required this.title,
     this.subtitle,
     required this.calories,
   });
 
+  final MealSession session;
   final String title;
   final String? subtitle;
   final int calories;
 
   String get calorieLabel => '${formatEnergyNumber(calories)} kkal';
+
+  bool get canDelete => calories > 0;
 }
 
 class TodayViewModel extends ChangeNotifier {
@@ -46,12 +51,19 @@ class TodayViewModel extends ChangeNotifier {
     eatenCalories = await _meals.totalCaloriesOn(day);
     remaining = await _meals.remainingOn(day, calorieTarget);
     mealRows = [
-      for (final meal in entries) _rowFromMeal(meal),
+      for (final summary in sessionCalorieSummaries(entries))
+        TodayMealRowData(
+          session: summary.session,
+          title: summary.session.label,
+          subtitle: summary.previewName,
+          calories: summary.calories,
+        ),
     ];
     notifyListeners();
   }
 
-  TodayMealRowData _rowFromMeal(MealEntry meal) {
-    return TodayMealRowData(title: meal.name, calories: meal.calories);
+  Future<void> removeSession(MealSession session) async {
+    await _meals.removeOnDay(day, session);
+    await reload();
   }
 }
