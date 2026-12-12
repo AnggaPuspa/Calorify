@@ -31,7 +31,7 @@ class AppHeroMetric extends StatelessWidget {
           children: [
             Text(value, style: AppTextStyles.display()),
             const SizedBox(width: AppSpacing.s8),
-            Text(unit, style: AppTextStyles.body(color: AppColors.textSecondary)),
+            Text(unit, style: AppTextStyles.subhead()),
           ],
         ),
       ],
