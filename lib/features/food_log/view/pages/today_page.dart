@@ -1,3 +1,4 @@
+import 'package:calorify/features/food_log/logic/meal_session.dart';
 import 'package:calorify/features/food_log/view_model/today_view_model.dart';
 import 'package:calorify/shared/design/design.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,7 +18,7 @@ class TodayPage extends StatelessWidget {
   final TodayViewModel model;
   final VoidCallback onHistory;
   final VoidCallback onSeeAll;
-  final void Function(TodayMealRowData row) onAddMeal;
+  final ValueChanged<MealSession> onAddMeal;
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +44,7 @@ class TodayPage extends StatelessWidget {
             rows: model.mealRows,
             onSeeAll: onSeeAll,
             onAdd: onAddMeal,
+            onDelete: model.removeSession,
           ),
         ],
       ),
