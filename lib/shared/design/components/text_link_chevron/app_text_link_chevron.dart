@@ -23,23 +23,30 @@ class AppTextLinkChevron extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = branded ? AppColors.brand : AppColors.textSecondary;
     final iconSize = branded ? AppSize.icon16 : AppSize.icon24;
-    return InkWell(
-      onTap: onPressed,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-          minHeight: dense ? 0 : AppSize.hit48,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              label,
-              style: branded
-                  ? AppTextStyles.label(color: color)
-                  : AppTextStyles.subhead(color: color),
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onPressed,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minHeight: AppSize.hit48,
+            minWidth: AppSize.hit48,
+          ),
+          child: Align(
+            alignment: dense ? Alignment.centerRight : Alignment.center,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  label,
+                  style: branded
+                      ? AppTextStyles.label(color: color)
+                      : AppTextStyles.subhead(color: color),
+                ),
+                AppIcon(AppIconName.chevronRight, color: color, size: iconSize),
+              ],
             ),
-            AppIcon(AppIconName.chevronRight, color: color, size: iconSize),
-          ],
+          ),
         ),
       ),
     );
