@@ -10,17 +10,21 @@ class AppListRow extends StatelessWidget {
     super.key,
     required this.title,
     this.subtitle,
+    this.detail,
     this.leading,
     this.trailing,
     this.onPressed,
+    this.minHeight = AppSize.listRow,
     this.showDivider = false,
   });
 
   final String title;
   final String? subtitle;
+  final Widget? detail;
   final Widget? leading;
   final Widget? trailing;
   final VoidCallback? onPressed;
+  final double minHeight;
   final bool showDivider;
 
   @override
@@ -30,7 +34,7 @@ class AppListRow extends StatelessWidget {
       child: InkWell(
         onTap: onPressed,
         child: Container(
-          constraints: const BoxConstraints(minHeight: AppSize.listRow),
+          constraints: BoxConstraints(minHeight: minHeight),
           decoration: BoxDecoration(
             border: showDivider
                 ? const Border(bottom: BorderSide(color: AppColors.hairline))
@@ -60,7 +64,11 @@ class AppListRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(title, style: AppTextStyles.body()),
-        if (subtitle != null) Text(subtitle!, style: AppTextStyles.subhead()),
+        if (detail != null) ...[
+          const SizedBox(height: AppSpacing.s4),
+          detail!,
+        ] else if (subtitle != null)
+          Text(subtitle!, style: AppTextStyles.subhead()),
       ],
     );
   }
