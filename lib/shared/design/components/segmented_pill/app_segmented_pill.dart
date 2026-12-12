@@ -39,7 +39,7 @@ class AppSegmentedPill extends StatelessWidget {
   Widget _pill(int index) {
     final selected = index == selectedIndex;
     return Material(
-      color: selected ? AppColors.brand : AppColors.fillSubtle,
+      color: selected ? AppColors.surface : Colors.transparent,
       borderRadius: BorderRadius.circular(AppRadius.r20),
       child: InkWell(
         onTap: () => onChanged(index),
@@ -48,7 +48,7 @@ class AppSegmentedPill extends StatelessWidget {
           child: Text(
             options[index],
             style: AppTextStyles.label(
-              color: selected ? AppColors.onBrand : AppColors.textSecondary,
+              color: selected ? AppColors.textPrimary : AppColors.textSecondary,
             ),
           ),
         ),
