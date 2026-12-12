@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../logic/physical_data_input.dart';
 import '../../view_model/physical_data_view_model.dart';
+import '../sections/onboarding_back_bar.dart';
 import '../sections/physical_data_form.dart';
 import '../sections/start_bottom_action.dart';
 
@@ -38,32 +39,13 @@ class _PhysicalDataPageState extends State<PhysicalDataPage> {
           backgroundColor: AppColors.canvas,
           body: Column(
             children: [
-              _backBar(),
+              OnboardingBackBar(onBack: widget.onBack),
               Expanded(child: _body()),
               StartBottomAction(label: 'Lanjut', onStart: _continue),
             ],
           ),
         );
       },
-    );
-  }
-
-  Widget _backBar() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.s8,
-        AppSpacing.s48,
-        AppSpacing.s24,
-        AppSpacing.s8,
-      ),
-      child: Align(
-        alignment: Alignment.centerLeft,
-        child: AppNavIconAction(
-          icon: AppIconName.chevronLeft,
-          color: AppColors.textPrimary,
-          onPressed: widget.onBack,
-        ),
-      ),
     );
   }
 
