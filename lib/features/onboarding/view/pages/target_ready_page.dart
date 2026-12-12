@@ -1,8 +1,7 @@
 import 'package:calorify/features/calorie_target/calorie_target.dart';
 import 'package:calorify/shared/design/design.dart';
+import 'package:calorify/shared/format/format.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../logic/energy_number_format.dart';
 import '../sections/onboarding_back_bar.dart';
 import '../sections/start_bottom_action.dart';
 import '../sections/target_ready_card.dart';
