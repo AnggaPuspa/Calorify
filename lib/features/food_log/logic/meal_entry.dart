@@ -1,9 +1,12 @@
+import 'meal_session.dart';
+
 class MealEntry {
   MealEntry({
     required String id,
     required String name,
     required this.calories,
     required this.eatenOn,
+    required this.session,
   }) : id = id.trim(),
        name = name.trim() {
     if (this.id.isEmpty) {
@@ -27,4 +30,5 @@ class MealEntry {
   final String name;
   final int calories;
   final DateTime eatenOn;
+  final MealSession session;
 }
