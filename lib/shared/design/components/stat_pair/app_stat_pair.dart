@@ -57,7 +57,9 @@ class AppStat extends StatelessWidget {
       children: [
         badge,
         const SizedBox(height: AppSpacing.s12),
-        _copy(),
+        Text(label, style: AppTextStyles.subhead()),
+        const SizedBox(height: AppSpacing.s4),
+        Text(value, style: AppTextStyles.headline()),
       ],
     );
   }
@@ -67,7 +69,6 @@ class AppStat extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(label, style: AppTextStyles.subhead()),
-        const SizedBox(height: AppSpacing.s4),
         Text(value, style: AppTextStyles.headline()),
       ],
     );
