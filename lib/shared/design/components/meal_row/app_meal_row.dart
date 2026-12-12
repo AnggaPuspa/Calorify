@@ -14,7 +14,9 @@ class AppMealRow extends StatelessWidget {
     required this.title,
     this.subtitle,
     required this.calories,
-    required this.onAdd,
+    this.onAdd,
+    this.meta,
+    this.onOpen,
     this.showDivider = true,
   });
 
@@ -22,37 +24,80 @@ class AppMealRow extends StatelessWidget {
   final String? subtitle;
   final String calories;
   final VoidCallback? onAdd;
+  final String? meta;
+  final VoidCallback? onOpen;
   final bool showDivider;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: AppSize.listRow,
-      decoration: BoxDecoration(
-        border: showDivider
-            ? const Border(bottom: BorderSide(color: AppColors.hairline))
-            : null,
-      ),
-      child: Row(
-        children: [
-          const AppIconBadge(tone: AppBadgeTone.food, icon: AppIconName.forkKnife),
-          const SizedBox(width: AppSpacing.s12),
-          Expanded(child: _copy()),
-          Text(calories, style: AppTextStyles.label()),
-          const SizedBox(width: AppSpacing.s12),
-          AppAddSessionButton(onPressed: onAdd),
-        ],
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onOpen,
+        child: Container(
+          height: AppSize.listRow,
+          decoration: BoxDecoration(
+            border: showDivider
+                ? const Border(bottom: BorderSide(color: AppColors.hairline))
+                : null,
+          ),
+          child: Row(
+            children: [
+              const AppIconBadge(
+                tone: AppBadgeTone.food,
+                icon: AppIconName.forkKnife,
+              ),
+              const SizedBox(width: AppSpacing.s12),
+              Expanded(child: _copy()),
+              ..._trailing(),
+            ],
+          ),
+        ),
       ),
     );
   }
 
+  List<Widget> _trailing() {
+    if (onOpen != null) {
+      return [
+        if (meta != null) Text(meta!, style: AppTextStyles.subhead()),
+        const AppIcon(
+          AppIconName.chevronRight,
+          color: AppColors.textSecondary,
+        ),
+      ];
+    }
+    return [
+      Text(
+        calories,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: AppTextStyles.label(),
+      ),
+      const SizedBox(width: AppSpacing.s12),
+      AppAddSessionButton(onPressed: onAdd),
+    ];
+  }
+
   Widget _copy() {
+    final detail = onOpen != null ? calories : subtitle;
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: AppTextStyles.bodySemibold()),
-        if (subtitle != null) Text(subtitle!, style: AppTextStyles.subhead()),
+        Text(
+          title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppTextStyles.bodySemibold(),
+        ),
+        if (detail != null)
+          Text(
+            detail,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.subhead(),
+          ),
       ],
     );
   }
