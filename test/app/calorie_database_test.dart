@@ -21,10 +21,22 @@ void main() {
     await store.open();
     await store.profiles.save(_male());
     await store.meals.add(
-      MealEntry(id: 'pagi', name: 'Nasi', calories: 1000, eatenOn: today),
+      MealEntry(
+        id: 'pagi',
+        name: 'Nasi',
+        calories: 1000,
+        eatenOn: today,
+        session: MealSession.breakfast,
+      ),
     );
     await store.meals.add(
-      MealEntry(id: 'siang', name: 'Ayam', calories: 500, eatenOn: today),
+      MealEntry(
+        id: 'siang',
+        name: 'Ayam',
+        calories: 500,
+        eatenOn: today,
+        session: MealSession.lunch,
+      ),
     );
     await store.meals.add(
       MealEntry(
@@ -32,6 +44,7 @@ void main() {
         name: 'Mie',
         calories: 900,
         eatenOn: DateTime(2026, 12, 13),
+        session: MealSession.dinner,
       ),
     );
     await store.weights.add(
@@ -71,7 +84,13 @@ void main() {
 
     await store.open();
     await store.meals.add(
-      MealEntry(id: 'nasi', name: 'Nasi', calories: 100, eatenOn: today),
+      MealEntry(
+        id: 'nasi',
+        name: 'Nasi',
+        calories: 100,
+        eatenOn: today,
+        session: MealSession.lunch,
+      ),
     );
     await store.favorites.add(
       FavoriteMeal(id: 'ayam', name: 'Ayam', calories: 200),
@@ -79,7 +98,13 @@ void main() {
 
     await expectLater(
       store.meals.add(
-        MealEntry(id: 'nasi', name: 'Nasi lagi', calories: 50, eatenOn: today),
+        MealEntry(
+          id: 'nasi',
+          name: 'Nasi lagi',
+          calories: 50,
+          eatenOn: today,
+          session: MealSession.lunch,
+        ),
       ),
       throwsFormatException,
     );
@@ -87,6 +112,9 @@ void main() {
       store.favorites.remove('tidak-ada'),
       throwsFormatException,
     );
+    await expectLater(store.meals.remove('tidak-ada'), throwsFormatException);
+    await store.meals.removeOnDay(today, MealSession.lunch);
+    expect(await store.meals.mealsOn(today), isEmpty);
 
     await store.close();
     await directory.delete(recursive: true);
