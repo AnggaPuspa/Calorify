@@ -5,7 +5,7 @@ import '../../tokens/app_radius.dart';
 import '../../tokens/app_shadow.dart';
 import '../../tokens/app_size.dart';
 import '../../tokens/app_spacing.dart';
-import '../../typography/app_h1.dart';
+import '../../typography/app_text_styles.dart';
 
 class AppBottomSheet extends StatelessWidget {
   const AppBottomSheet({
@@ -33,10 +33,11 @@ class AppBottomSheet extends StatelessWidget {
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _handle(),
           const SizedBox(height: AppSpacing.s16),
-          AppH1(title),
+          Text(title, style: AppTextStyles.headline()),
           const SizedBox(height: AppSpacing.s16),
           child,
         ],
@@ -46,6 +47,7 @@ class AppBottomSheet extends StatelessWidget {
 
   Widget _handle() {
     return SizedBox(
+      width: double.infinity,
       height: AppSpacing.s16,
       child: Center(
         child: Container(
