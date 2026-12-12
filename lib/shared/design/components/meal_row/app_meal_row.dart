@@ -12,14 +12,14 @@ class AppMealRow extends StatelessWidget {
   const AppMealRow({
     super.key,
     required this.title,
-    required this.subtitle,
+    this.subtitle,
     required this.calories,
     required this.onAdd,
     this.showDivider = true,
   });
 
   final String title;
-  final String subtitle;
+  final String? subtitle;
   final String calories;
   final VoidCallback? onAdd;
   final bool showDivider;
@@ -52,7 +52,7 @@ class AppMealRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(title, style: AppTextStyles.bodySemibold()),
-        Text(subtitle, style: AppTextStyles.subhead()),
+        if (subtitle != null) Text(subtitle!, style: AppTextStyles.subhead()),
       ],
     );
   }
