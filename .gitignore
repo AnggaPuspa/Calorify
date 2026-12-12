@@ -1,2 +1,22 @@
 .dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
 build/
+.idea/
+*.iml
+
+# Android
+**/android/.gradle
+**/android/captures/
+**/android/local.properties
+**/android/key.properties
+*.jks
+
+# iOS
+**/ios/**/xcuserdata
+**/ios/.generated/
+**/ios/Flutter/ephemeral
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh

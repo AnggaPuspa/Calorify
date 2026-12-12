@@ -1,5 +1,5 @@
 import 'package:calorify/shared/storage/storage.dart';
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:sqflite/sqflite.dart';
 
 import '../logic/weight_entry.dart';
 

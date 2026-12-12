@@ -1,5 +1,5 @@
 import 'package:calorify/features/profile/profile.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('menolak umur, tinggi, dan berat yang bukan positif', () {

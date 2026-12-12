@@ -1,5 +1,5 @@
 import 'package:calorify/features/favorite_food/favorite_food.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('favorit bisa dicari untuk input cepat lalu dihapus', () {

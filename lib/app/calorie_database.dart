@@ -2,18 +2,16 @@ import 'package:calorify/features/favorite_food/favorite_food.dart';
 import 'package:calorify/features/food_log/food_log.dart';
 import 'package:calorify/features/profile/profile.dart';
 import 'package:calorify/features/weight_history/weight_history.dart';
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:sqflite/sqflite.dart';
 
 const calorieDatabaseVersion = 1;
 
 class CalorieDatabase {
   CalorieDatabase({required this.path, DatabaseFactory? factory})
-    : _factory = factory ?? databaseFactoryFfi,
-      _ownsFfi = factory == null;
+    : _factory = factory ?? databaseFactory;
 
   final String path;
   final DatabaseFactory _factory;
-  final bool _ownsFfi;
 
   Database? _database;
   ProfileRepository? _profiles;
@@ -28,7 +26,6 @@ class CalorieDatabase {
 
   Future<void> open() async {
     if (_database != null) return;
-    if (_ownsFfi) sqfliteFfiInit();
     final database = await _factory.openDatabase(
       path,
       options: OpenDatabaseOptions(

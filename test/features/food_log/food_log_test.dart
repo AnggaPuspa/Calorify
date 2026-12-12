@@ -1,7 +1,7 @@
 import 'package:calorify/features/calorie_target/calorie_target.dart';
 import 'package:calorify/features/food_log/food_log.dart';
 import 'package:calorify/features/profile/profile.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   final today = DateTime(2026, 12, 12);
