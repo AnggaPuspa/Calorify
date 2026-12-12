@@ -1,0 +1,27 @@
+---
+description: Design tokens sebagai satu-satunya sumber warna, ukuran, spacing, dan shadow
+alwaysApply: true
+---
+
+# Global Design System & Design Tokens
+
+- **Tokens adalah satu-satunya sumber kebenaran.** Dilarang *hardcode* warna (hex/RGB), ukuran font, *spacing*, *border radius*, atau *shadow* di file UI.
+- Pisahkan token jadi 2 lapis:
+  - **Primitive tokens:** palet mentah & skala (contoh: grid 4px: `4, 8, 12, 16, 24, 32`).
+  - **Semantic tokens:** peran visual (`color.bg.default`, `color.text.primary`, `color.brand`, `color.status.danger`).
+- Komponen dan halaman **hanya boleh memakai semantic tokens**, bukan palet mentah, agar *dark mode* atau ganti tema cukup ubah satu file mapping tanpa cabang `if (dark)`.
+- Kelompokkan UI di mana pun berada, termasuk di dalam `features/*/view/` (`pages/`, `sections/`). Desain global ikut pola yang sama di `shared/design/`: `tokens/`, `typography/`, `components/<nama>/`.
+- **Tipografi wajib** di `shared/design/typography/`: font, H1, dan H2. Layar memakai `AppH1` / `AppH2`, bukan teks heading mentah.
+- **Tombol wajib** di `shared/design/components/button/`. Input, kartu, dan dialog masing-masing satu folder di `components/`, lewat parameter/props.
+- Patuhi aksesibilitas minimum: kontras teks ≥ 4.5:1 dan area sentuh mobile ≥ 44×44.
+
+```dart
+// ❌
+color: Color(0xFF1B4332), padding: EdgeInsets.all(13)
+
+// ✅
+color: AppColors.textPrimary, padding: EdgeInsets.all(AppSpacing.md)
+AppH1('Ringkasan hari ini')
+AppH2('Makan siang')
+AppButton(label: 'Simpan', onPressed: onSave)
+```

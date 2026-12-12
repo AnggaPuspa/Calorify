@@ -1,0 +1,26 @@
+---
+description: Batas ukuran file, fungsi, indentasi, dan satu tanggung jawab per file
+alwaysApply: true
+---
+
+# Batas Ukuran File & Fungsi
+
+- Setiap file kode **maksimal 200 baris**. Jika mendekati atau lewat 200 baris, pecah berdasarkan tanggung jawab, bukan dipaksa dipadatkan.
+- Setiap fungsi **5–40 baris** dan hanya mengerjakan satu hal.
+- Maksimal **2–3 level indentasi**. Gunakan *early return* / *guard clause* daripada `if/else` bersarang.
+- Satu file = satu tanggung jawab utama. Jangan buat *god file* atau *god class*.
+
+```dart
+// ❌ bersarang
+if (user != null) {
+  if (user.age >= 18) {
+    if (calories >= MIN_CALORIES_FEMALE) { save(); }
+  }
+}
+
+// ✅ guard clause
+if (user == null) return;
+if (user.age < 18) return;
+if (calories < MIN_CALORIES_FEMALE) return;
+save();
+```

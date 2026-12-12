@@ -1,0 +1,21 @@
+---
+description: Penamaan, konstanta, tipe eksplisit, DRY secukupnya, dan komentar
+alwaysApply: true
+---
+
+# Prinsip Kode Bersih
+
+- **Penamaan spesifik:** nama harus langsung menjelaskan niat. Hindari nama generik seperti `data`, `helper`, `util`, `manager`, `process`.
+- **Tanpa magic number:** angka aturan bisnis wajib dijadikan konstanta bernama (mis. `MIN_CALORIES_FEMALE = 1200`).
+- **Tipe eksplisit:** selalu pakai tipe data yang jelas; hindari `any` / `dynamic` pada API publik.
+- **DRY secukupnya:** ekstrak fungsi/komponen ulang hanya kalau pola yang sama muncul lebih dari 2 kali. Jangan buat abstraksi spekulatif.
+- **Komentar menjelaskan *mengapa*, bukan *apa*:** tulis komentar hanya untuk aturan bisnis non-obvious, batasan eksternal, atau alasan keputusan.
+
+```dart
+// ❌
+double process(dynamic data) => data * 1.2;
+
+// ✅
+// BMR perempuan memakai faktor Harris–Benedict, bukan Mifflin, sesuai brief dosen.
+double femaleBasalMetabolicRate(BodyProfile profile) { ... }
+```

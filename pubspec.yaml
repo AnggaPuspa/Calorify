@@ -1,0 +1,13 @@
+name: calorify
+description: Hitung kebutuhan kalori harian dan catat makanan.
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  sqflite_common_ffi: ^2.4.8
+
+dev_dependencies:
+  test: ^1.34.0

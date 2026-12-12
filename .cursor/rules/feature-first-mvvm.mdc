@@ -1,0 +1,50 @@
+---
+description: Arsitektur feature-first dan pemisahan Model, ViewModel, View
+alwaysApply: true
+---
+
+# Arsitektur Feature-First + MVVM
+
+- **Seluruh proyek dikelompokkan**, bukan hanya `shared/`. Satu folder = satu kelompok tanggung jawab. Jangan taruh file campur di mulut folder (`lib/`, fitur, atau `shared/`).
+- Kelompokkan kode berdasarkan **fitur** (`features/<nama-fitur>/`), bukan jenis file global (`models/`, `screens/`, `services/`).
+- Di dalam tiap fitur, pisahkan 3 peran secara tegas:
+  - **Model / Logic:** aturan bisnis, kalkulasi, dan validasi murni. **Dilarang** mengimpor library UI/framework di sini.
+  - **ViewModel / State:** penghubung state antara UI dan data/logic.
+  - **View / UI:** hanya merender data dan meneruskan aksi user (*dumb UI*), tanpa logika bisnis.
+
+## Arah import
+
+- `features/*` boleh mengimpor `shared/*`, tapi **dilarang** mengimpor file internal fitur lain (komunikasi antar-fitur lewat kontrak/public API atau route).
+- `shared/*` **dilarang** mengimpor `features/*`.
+- Pindahkan kode ke `shared/` hanya jika benar-benar dipakai oleh **2 fitur atau lebih**.
+- Pengecualian: font, H1, H2, dan tombol **selalu** ada di `shared/design/`, dikelompokkan per peran. View fitur wajib memakai `AppH1`, `AppH2`, dan `AppButton`.
+
+```text
+lib/
+  app/                         # route, theme, bootstrap
+  features/
+    calorie_log/
+      logic/
+      view_model/
+      view/
+        pages/
+        sections/
+    profile/
+      logic/
+      view_model/
+      view/
+        pages/
+        sections/
+  shared/
+    design/
+      tokens/                  # warna, spacing, radius, shadow
+      typography/              # font, H1, H2
+        font.dart
+        h1.dart
+        h2.dart
+      components/
+        button/button.dart
+        input/
+        card/
+        dialog/
+```

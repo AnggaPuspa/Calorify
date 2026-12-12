@@ -1,0 +1,21 @@
+---
+description: Error yang eksplisit, unit test untuk aturan bisnis, dan reproduksi bug sebelum perbaikan
+alwaysApply: true
+---
+
+# Error Handling & Testing
+
+- Jangan telan error diam-diam. Pesan error harus jelas menyebut nilai/konteks yang salah dan bentuk yang diharapkan.
+- Setiap aturan bisnis murni (rumus, validator, batas nilai) **wajib punya unit test** yang jalan cepat tanpa UI atau database.
+- Validasi input di batas masuk (form/service) sebelum masuk ke logika inti.
+- Untuk bug baru, buat test yang mereproduksi bug dulu baru perbaiki (*fix root cause*, bukan tambal gejala).
+
+```dart
+// ❌
+try { parseMeal(raw); } catch (_) {}
+
+// ✅
+throw FormatException(
+  'Berat makanan "$raw" tidak valid. Diharapkan angka gram > 0, contoh: 150.',
+);
+```
