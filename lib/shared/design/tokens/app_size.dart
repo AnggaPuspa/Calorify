@@ -19,7 +19,9 @@ class AppSize {
   static const double control56 = 56;
   static const double historyRow = 60;
   static const double listRow = 64;
+  static const double sheetRow = 72;
   static const double tabBar = 84;
   static const double chart = 120;
+  static const double chartBarWidth = 18;
   static const double segmentedPill = 40;
 }
