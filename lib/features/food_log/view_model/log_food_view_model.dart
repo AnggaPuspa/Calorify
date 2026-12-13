@@ -29,6 +29,9 @@ class LogFoodViewModel extends ChangeNotifier {
   List<MealEntry> recentMeals = const [];
   int recentItemCount = 0;
   final Map<String, String> _loggedFavoriteIds = {};
+  final Set<String> _pendingFavoriteIds = {};
+  final Set<String> _pendingRecentIds = {};
+  var _savingManual = false;
 
   String get title => session.logTitle;
 
@@ -61,13 +64,18 @@ class LogFoodViewModel extends ChangeNotifier {
 
   Future<void> addFavorite(FavoriteMeal favorite) async {
     if (isFavoriteLogged(favorite)) return;
-    final mealId = await _addLoggedMeal(
-      idPrefix: favorite.id,
-      name: favorite.name,
-      calories: favorite.calories,
-    );
-    _loggedFavoriteIds[favorite.id] = mealId;
-    notifyListeners();
+    if (!_pendingFavoriteIds.add(favorite.id)) return;
+    try {
+      final mealId = await _addLoggedMeal(
+        idPrefix: favorite.id,
+        name: favorite.name,
+        calories: favorite.calories,
+      );
+      _loggedFavoriteIds[favorite.id] = mealId;
+      notifyListeners();
+    } finally {
+      _pendingFavoriteIds.remove(favorite.id);
+    }
   }
 
   Future<void> undoFavorite(FavoriteMeal favorite) async {
@@ -83,19 +91,34 @@ class LogFoodViewModel extends ChangeNotifier {
   }
 
   Future<void> addRecent(MealEntry meal) async {
-    await _addLoggedMeal(
-      idPrefix: meal.id,
-      name: meal.name,
-      calories: meal.calories,
-    );
+    if (!_pendingRecentIds.add(meal.id)) return;
+    try {
+      await _addLoggedMeal(
+        idPrefix: meal.id,
+        name: meal.name,
+        calories: meal.calories,
+      );
+    } finally {
+      _pendingRecentIds.remove(meal.id);
+    }
   }
 
   Future<void> saveManual(ManualMealDraft draft) async {
-    await _addLoggedMeal(
-      idPrefix: 'manual',
-      name: draft.name,
-      calories: draft.calories,
-    );
+    if (_savingManual) return;
+    _savingManual = true;
+    try {
+      await _addLoggedMeal(
+        idPrefix: 'manual',
+        name: draft.name,
+        calories: draft.calories,
+      );
+      await _storeFavorite(draft);
+    } finally {
+      _savingManual = false;
+    }
+  }
+
+  Future<void> _storeFavorite(ManualMealDraft draft) async {
     if (!draft.saveToFavorites) return;
     final id = favoriteIdFromName(draft.name);
     if (await _favorites.findById(id) != null) return;
