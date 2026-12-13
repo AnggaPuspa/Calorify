@@ -29,14 +29,12 @@ class AppTrendPill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (downward) ...[
-            const AppIcon(
-              AppIconName.arrowDownRight,
-              color: AppColors.weight,
-              size: AppSize.icon20,
-            ),
-            const SizedBox(width: AppSpacing.s4),
-          ],
+          AppIcon(
+            downward ? AppIconName.arrowDownRight : AppIconName.arrowUpRight,
+            color: AppColors.weight,
+            size: AppSize.icon20,
+          ),
+          const SizedBox(width: AppSpacing.s4),
           Text(label, style: AppTextStyles.label()),
         ],
       ),
