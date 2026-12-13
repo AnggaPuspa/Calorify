@@ -45,3 +45,7 @@ String shortCalendarLabel(DateTime day) {
 String monthYearLabel(DateTime month) {
   return '${_fullMonthLabels[month.month - 1]} ${month.year}';
 }
+
+String shortDayMonthLabel(DateTime day) {
+  return '${day.day} ${_monthLabels[day.month - 1]}';
+}
