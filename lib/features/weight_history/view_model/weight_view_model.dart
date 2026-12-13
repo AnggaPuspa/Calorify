@@ -9,10 +9,13 @@ import 'package:material_ui/material_ui.dart';
 const int weightHistoryPreviewCount = 2;
 
 class WeightHistoryRow {
-  const WeightHistoryRow({required this.title, required this.value});
+  const WeightHistoryRow({
+    required this.dayLabel,
+    required this.kilogramLabel,
+  });
 
-  final String title;
-  final String value;
+  final String dayLabel;
+  final String kilogramLabel;
 }
 
 class WeightViewModel extends ChangeNotifier {
@@ -52,10 +55,12 @@ class WeightViewModel extends ChangeNotifier {
     return _chartLabel(entries.last);
   }
 
-  List<WeightHistoryRow> get previewRows {
-    final newest = entries.reversed.take(weightHistoryPreviewCount);
-    return [for (final entry in newest) _row(entry)];
-  }
+  List<WeightHistoryRow> get historyRows => [
+    for (final entry in entries.reversed) _row(entry),
+  ];
+
+  List<WeightHistoryRow> get previewRows =>
+      historyRows.take(weightHistoryPreviewCount).toList();
 
   String get seeAllLabel => 'Lihat semua (${entries.length})';
 
@@ -71,8 +76,8 @@ class WeightViewModel extends ChangeNotifier {
 
   WeightHistoryRow _row(WeightEntry entry) {
     return WeightHistoryRow(
-      title: shortDayMonthLabel(entry.day),
-      value: '${formatWeightKilograms(entry.kilograms)} kg',
+      dayLabel: shortDayMonthLabel(entry.day),
+      kilogramLabel: '${formatWeightKilograms(entry.kilograms)} kg',
     );
   }
 
