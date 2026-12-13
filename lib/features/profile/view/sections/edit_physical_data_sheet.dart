@@ -54,7 +54,9 @@ class _EditPhysicalDataSheetState extends State<EditPhysicalDataSheet> {
   late final TextEditingController _weight = TextEditingController(
     text: _measureText(widget.profile.weightKg),
   );
-  String? _error;
+  String? _ageError;
+  String? _heightError;
+  String? _weightError;
 
   @override
   void dispose() {
@@ -78,13 +80,6 @@ class _EditPhysicalDataSheetState extends State<EditPhysicalDataSheet> {
           ),
           const SizedBox(height: AppSpacing.s16),
           _measures(),
-          if (_error != null) ...[
-            const SizedBox(height: AppSpacing.s8),
-            Text(
-              _error!,
-              style: AppTextStyles.subhead(color: AppColors.summary),
-            ),
-          ],
           const SizedBox(height: AppSpacing.s16),
           const SizedBox(height: AppSpacing.s8),
           const SizedBox(height: AppSpacing.s16),
@@ -101,11 +96,38 @@ class _EditPhysicalDataSheetState extends State<EditPhysicalDataSheet> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(child: _field(_age, 'Umur', 'tahun', TextInputType.number)),
+        Expanded(
+          child: _field(
+            _age,
+            'Umur',
+            'tahun',
+            TextInputType.number,
+            error: _ageError,
+            onChanged: (_) => _clear('umur'),
+          ),
+        ),
         const SizedBox(width: AppSpacing.s8),
-        Expanded(child: _field(_height, 'Tinggi', 'cm', _decimal)),
+        Expanded(
+          child: _field(
+            _height,
+            'Tinggi',
+            'cm',
+            _decimal,
+            error: _heightError,
+            onChanged: (_) => _clear('tinggi'),
+          ),
+        ),
         const SizedBox(width: AppSpacing.s8),
-        Expanded(child: _field(_weight, 'Berat', 'kg', _decimal)),
+        Expanded(
+          child: _field(
+            _weight,
+            'Berat',
+            'kg',
+            _decimal,
+            error: _weightError,
+            onChanged: (_) => _clear('berat'),
+          ),
+        ),
       ],
     );
   }
@@ -114,14 +136,29 @@ class _EditPhysicalDataSheetState extends State<EditPhysicalDataSheet> {
     TextEditingController controller,
     String label,
     String suffix,
-    TextInputType keyboard,
-  ) {
+    TextInputType keyboard, {
+    required String? error,
+    required ValueChanged<String> onChanged,
+  }) {
     return AppInputField(
       controller: controller,
       label: label,
       suffix: suffix,
       keyboardType: keyboard,
+      error: error,
+      onChanged: onChanged,
     );
+  }
+
+  void _clear(String field) {
+    if (field == 'umur' && _ageError == null) return;
+    if (field == 'tinggi' && _heightError == null) return;
+    if (field == 'berat' && _weightError == null) return;
+    setState(() {
+      if (field == 'umur') _ageError = null;
+      if (field == 'tinggi') _heightError = null;
+      if (field == 'berat') _weightError = null;
+    });
   }
 
   void _selectSex(int index) {
@@ -130,19 +167,28 @@ class _EditPhysicalDataSheetState extends State<EditPhysicalDataSheet> {
   }
 
   Future<void> _submit() async {
-    try {
-      final draft = readPhysicalData(
-        sex: _sex,
-        ageText: _age.text,
-        heightText: _height.text,
-        weightText: _weight.text,
-      );
-      await widget.onSave(draft);
-      if (!mounted) return;
-      Navigator.of(context).pop();
-    } on FormatException catch (error) {
-      setState(() => _error = error.message);
+    final notes = physicalFieldNotes(
+      ageText: _age.text,
+      heightText: _height.text,
+      weightText: _weight.text,
+    );
+    if (notes.hasAny) {
+      setState(() {
+        _ageError = notes.age;
+        _heightError = notes.height;
+        _weightError = notes.weight;
+      });
+      return;
     }
+    final draft = readPhysicalData(
+      sex: _sex,
+      ageText: _age.text,
+      heightText: _height.text,
+      weightText: _weight.text,
+    );
+    await widget.onSave(draft);
+    if (!mounted) return;
+    Navigator.of(context).pop();
   }
 }
 
