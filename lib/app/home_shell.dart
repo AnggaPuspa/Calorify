@@ -73,7 +73,12 @@ class _HomeShellState extends State<HomeShell> {
     if (_tab == AppTab.profile) {
       return ListenableBuilder(
         listenable: _profile,
-        builder: (context, _) => ProfilePage(summary: _profile.summary),
+        builder: (context, _) {
+          return ProfilePage(
+            summary: _profile.summary,
+            onEditBody: _editPhysicalData,
+          );
+        },
       );
     }
     if (_tab == AppTab.weight) {
@@ -165,6 +170,25 @@ class _HomeShellState extends State<HomeShell> {
         },
       ),
     );
+  }
+
+  Future<void> _editPhysicalData() async {
+    final current = _profile.profile;
+    if (current == null) return;
+    await showEditPhysicalDataSheet(
+      context,
+      profile: current,
+      onSave: _savePhysicalData,
+    );
+  }
+
+  Future<void> _savePhysicalData(PhysicalDataDraft draft) async {
+    final target = await _profile.savePhysicalData(draft);
+    if (target == null || !mounted) return;
+    await _today.applyCalorieTarget(target);
+    await _history.applyCalorieTarget(target);
+    if (!mounted) return;
+    AppSnack.success(context, 'Data fisik disimpan.');
   }
 
   void _selectTab(AppTab tab) {
