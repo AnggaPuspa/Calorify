@@ -54,15 +54,18 @@ class AppSegmentedControl extends StatelessWidget {
 
   Widget _content(String label, bool selected) {
     final color = selected ? AppColors.onBrand : AppColors.textPrimary;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        if (selected) ...[
-          AppIcon(AppIconName.checkmark, color: color, size: AppSize.icon20),
-          const SizedBox(width: AppSpacing.s8),
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (selected) ...[
+            AppIcon(AppIconName.checkmark, color: color, size: AppSize.icon20),
+            const SizedBox(width: AppSpacing.s8),
+          ],
+          Text(label, style: AppTextStyles.label(color: color)),
         ],
-        Text(label, style: AppTextStyles.label(color: color)),
-      ],
+      ),
     );
   }
 }
