@@ -43,7 +43,7 @@ class CalorieHistoryViewModel extends ChangeNotifier {
        focusedDay = today ?? DateTime.now();
 
   final MealRepository _meals;
-  final int calorieTarget;
+  int calorieTarget;
   final DateTime today;
 
   CalorieHistoryRange range = CalorieHistoryRange.day;
@@ -76,9 +76,7 @@ class CalorieHistoryViewModel extends ChangeNotifier {
   List<CalorieHistoryDayRow> get dailyRows {
     final stats = periodStats;
     if (stats == null) return const [];
-    return [
-      for (final day in stats.loggedDaysNewestFirst) _dayRow(day),
-    ];
+    return [for (final day in stats.loggedDaysNewestFirst) _dayRow(day)];
   }
 
   bool get canGoNextMonth {
@@ -112,6 +110,11 @@ class CalorieHistoryViewModel extends ChangeNotifier {
   Future<void> openDay(DateTime day) async {
     focusedDay = DateTime(day.year, day.month, day.day);
     range = CalorieHistoryRange.day;
+    await reload();
+  }
+
+  Future<void> applyCalorieTarget(int target) async {
+    calorieTarget = target;
     await reload();
   }
 
