@@ -28,6 +28,7 @@ class WeightHeroCard extends StatelessWidget {
         ),
         AppWeightLineChart(
           values: model.chartValues,
+          riseLabels: model.chartRiseLabels,
           startLabel: model.chartStartLabel,
           endLabel: model.chartEndLabel,
         ),
