@@ -10,6 +10,11 @@ class AppTextStyles {
     return _style(40, 44, FontWeight.w800, -1, color);
   }
 
+  /// Kunci logo pembuka. Bukan judul layar.
+  static TextStyle wordmark({Color color = AppColors.textPrimary}) {
+    return _style(57, 72, FontWeight.w800, -4, color);
+  }
+
   static TextStyle titleL({Color color = AppColors.textPrimary}) {
     return _style(28, 34, FontWeight.w700, -0.5, color);
   }
