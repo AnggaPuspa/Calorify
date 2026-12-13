@@ -19,28 +19,33 @@ class AppBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.r24)),
-        boxShadow: AppShadow.sheet,
-      ),
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.s24,
-        AppSpacing.s8,
-        AppSpacing.s24,
-        AppSpacing.s24,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _handle(),
-          const SizedBox(height: AppSpacing.s16),
-          Text(title, style: AppTextStyles.headline()),
-          const SizedBox(height: AppSpacing.s16),
-          child,
-        ],
+    return Material(
+      color: Colors.transparent,
+      child: Container(
+        decoration: const BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppRadius.r24),
+          ),
+          boxShadow: AppShadow.sheet,
+        ),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.s24,
+          AppSpacing.s8,
+          AppSpacing.s24,
+          AppSpacing.s24,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _handle(),
+            const SizedBox(height: AppSpacing.s16),
+            Text(title, style: AppTextStyles.headline()),
+            const SizedBox(height: AppSpacing.s16),
+            child,
+          ],
+        ),
       ),
     );
   }
