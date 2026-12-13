@@ -11,10 +11,12 @@ class WeightPage extends StatelessWidget {
     super.key,
     required this.model,
     required this.onSeeAll,
+    this.heightCm,
   });
 
   final WeightViewModel model;
   final VoidCallback onSeeAll;
+  final double? heightCm;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +37,7 @@ class WeightPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.s24),
-          WeightHeroCard(model: model),
+          WeightHeroCard(model: model, heightCm: heightCm),
           const SizedBox(height: AppSpacing.s24),
           WeightHistoryCard(model: model, onSeeAll: onSeeAll),
         ],
