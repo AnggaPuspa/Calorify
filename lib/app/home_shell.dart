@@ -11,10 +11,12 @@ class HomeShell extends StatefulWidget {
     super.key,
     required this.store,
     required this.calorieTarget,
+    required this.onReset,
   });
 
   final CalorieDatabase store;
   final int calorieTarget;
+  final Future<void> Function() onReset;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -85,15 +87,20 @@ class _HomeShellState extends State<HomeShell> {
             onEditBody: () => _edits.editBody(context),
             onEditActivity: () => _edits.editActivity(context),
             onEditGoal: () => _edits.editGoal(context),
+            onDelete: widget.onReset,
           );
         },
       );
     }
     if (_tab == AppTab.weight) {
       return ListenableBuilder(
-        listenable: _weight,
+        listenable: Listenable.merge([_weight, _profile]),
         builder: (context, _) {
-          return WeightPage(model: _weight, onSeeAll: _openAllWeights);
+          return WeightPage(
+            model: _weight,
+            heightCm: _profile.profile?.heightCm,
+            onSeeAll: _openAllWeights,
+          );
         },
       );
     }
