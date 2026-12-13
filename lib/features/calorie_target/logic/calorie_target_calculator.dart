@@ -9,11 +9,15 @@ class CalorieTargetResult {
     required this.basalMetabolicRate,
     required this.totalDailyEnergyExpenditure,
     required this.calorieTarget,
+    this.targetBeforeFloor,
   });
 
   final double basalMetabolicRate;
   final int totalDailyEnergyExpenditure;
   final int calorieTarget;
+
+  /// Target turun berat sebelum dinaikkan ke batas minimum. Null kalau tidak kena batas.
+  final int? targetBeforeFloor;
 }
 
 class CalorieTargetCalculator {
@@ -22,6 +26,7 @@ class CalorieTargetCalculator {
       basalMetabolicRate: basalMetabolicRate(profile),
       totalDailyEnergyExpenditure: totalDailyEnergyExpenditure(profile),
       calorieTarget: calorieTargetFor(profile),
+      targetBeforeFloor: targetBeforeLossFloor(profile),
     );
   }
 }
