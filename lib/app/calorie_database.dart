@@ -48,6 +48,21 @@ class CalorieDatabase {
     _favorites = FavoriteMealRepository(database);
   }
 
+  Future<void> clear() async {
+    final database = _database;
+    if (database == null) {
+      throw StateError(
+        'Database belum dibuka. Panggil open() sebelum menghapus data.',
+      );
+    }
+    await database.transaction((txn) async {
+      await txn.delete(bodyProfileTable);
+      await txn.delete(mealTable);
+      await txn.delete(weightTable);
+      await txn.delete(favoriteMealTable);
+    });
+  }
+
   Future<void> close() async {
     await _database?.close();
     _database = null;
