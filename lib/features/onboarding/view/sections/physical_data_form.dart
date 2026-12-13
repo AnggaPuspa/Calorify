@@ -26,6 +26,7 @@ class PhysicalDataForm extends StatelessWidget {
           placeholder: '20',
           suffix: 'tahun',
           keyboardType: TextInputType.number,
+          error: model.ageError,
         ),
         AppInputField(
           controller: model.heightController,
@@ -33,6 +34,7 @@ class PhysicalDataForm extends StatelessWidget {
           placeholder: '170',
           suffix: 'cm',
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          error: model.heightError,
         ),
         AppInputField(
           controller: model.weightController,
@@ -40,6 +42,7 @@ class PhysicalDataForm extends StatelessWidget {
           placeholder: '65',
           suffix: 'kg',
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          error: model.weightError,
         ),
       ],
     );
