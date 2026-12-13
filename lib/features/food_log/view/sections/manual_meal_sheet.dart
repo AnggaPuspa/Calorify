@@ -15,6 +15,7 @@ class _ManualMealSheetState extends State<ManualMealSheet> {
   final _name = TextEditingController();
   final _calories = TextEditingController();
   var _saveToFavorites = false;
+  var _saving = false;
   String? _error;
 
   @override
@@ -59,7 +60,10 @@ class _ManualMealSheetState extends State<ManualMealSheet> {
           const SizedBox(height: AppSpacing.s16),
           SizedBox(
             width: double.infinity,
-            child: AppButton(label: 'Simpan', onPressed: _submit),
+            child: AppButton(
+              label: 'Simpan',
+              onPressed: _saving ? null : _submit,
+            ),
           ),
         ],
       ),
@@ -67,6 +71,8 @@ class _ManualMealSheetState extends State<ManualMealSheet> {
   }
 
   Future<void> _submit() async {
+    if (_saving) return;
+    setState(() => _saving = true);
     try {
       final draft = readManualMeal(
         nameText: _name.text,
@@ -77,7 +83,11 @@ class _ManualMealSheetState extends State<ManualMealSheet> {
       if (!mounted) return;
       Navigator.of(context).pop();
     } on FormatException catch (error) {
-      setState(() => _error = error.message);
+      if (!mounted) return;
+      setState(() {
+        _error = error.message;
+        _saving = false;
+      });
     }
   }
 }
