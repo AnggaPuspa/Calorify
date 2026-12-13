@@ -86,16 +86,40 @@ class _LaunchGateState extends State<LaunchGate> {
         builder: (routeContext) {
           return PhysicalDataPage(
             onBack: () => Navigator.of(routeContext).pop(),
-            onContinue: (draft) => _openTargetReady(routeContext, draft),
+            onContinue: (draft) => _openActivityGoal(routeContext, draft),
           );
         },
       ),
     );
   }
 
-  void _openTargetReady(BuildContext context, PhysicalDataDraft draft) {
+  void _openActivityGoal(BuildContext context, PhysicalDataDraft draft) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (routeContext) {
+          return ActivityGoalPage(
+            onBack: () => Navigator.of(routeContext).pop(),
+            onCalculate: (activity, goal) {
+              _openTargetReady(routeContext, draft, activity, goal);
+            },
+          );
+        },
+      ),
+    );
+  }
+
+  void _openTargetReady(
+    BuildContext context,
+    PhysicalDataDraft draft,
+    ActivityLevel activity,
+    CalorieGoal goal,
+  ) {
     final result = CalorieTargetCalculator().calculate(
-      bodyProfileFromPhysicalDraft(draft),
+      bodyProfileFromPhysicalDraft(
+        draft,
+        activityLevel: activity,
+        goal: goal,
+      ),
     );
     Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -103,7 +127,7 @@ class _LaunchGateState extends State<LaunchGate> {
           return TargetReadyPage(
             result: result,
             onBack: () => Navigator.of(routeContext).pop(),
-            onStartUsing: () => _finishSetup(routeContext, draft),
+            onStartUsing: () => _finishSetup(routeContext, draft, activity, goal),
           );
         },
       ),
@@ -113,12 +137,16 @@ class _LaunchGateState extends State<LaunchGate> {
   Future<void> _finishSetup(
     BuildContext context,
     PhysicalDataDraft draft,
+    ActivityLevel activity,
+    CalorieGoal goal,
   ) async {
     try {
       await persistSetupProfile(
         profiles: widget.store.profiles,
         weights: widget.store.weights,
         draft: draft,
+        activityLevel: activity,
+        goal: goal,
       );
     } on FormatException catch (error) {
       if (!context.mounted) return;
