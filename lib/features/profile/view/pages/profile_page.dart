@@ -6,10 +6,18 @@ import '../sections/profile_body_card.dart';
 import '../sections/profile_target_card.dart';
 
 class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key, required this.summary, this.onEditBody});
+  const ProfilePage({
+    super.key,
+    required this.summary,
+    this.onEditBody,
+    this.onEditActivity,
+    this.onEditGoal,
+  });
 
   final ProfileSummary? summary;
   final VoidCallback? onEditBody;
+  final VoidCallback? onEditActivity;
+  final VoidCallback? onEditGoal;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +36,12 @@ class ProfilePage extends StatelessWidget {
           const SizedBox(height: AppSpacing.s16),
           ProfileTargetCard(summary: current),
           const SizedBox(height: AppSpacing.s16),
-          ProfileBodyCard(summary: current, onEditBody: onEditBody),
+          ProfileBodyCard(
+            summary: current,
+            onEditBody: onEditBody,
+            onEditActivity: onEditActivity,
+            onEditGoal: onEditGoal,
+          ),
         ],
       ),
     );
