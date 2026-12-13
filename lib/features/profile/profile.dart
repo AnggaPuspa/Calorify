@@ -3,6 +3,7 @@ export 'logic/activity_level.dart';
 export 'logic/body_profile.dart';
 export 'logic/calorie_goal.dart';
 export 'logic/physical_data_draft.dart';
+export 'logic/profile_labels.dart';
 export 'logic/profile_summary.dart';
 export 'logic/sex.dart';
 export 'storage/profile_repository.dart';
