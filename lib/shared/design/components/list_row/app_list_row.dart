@@ -16,6 +16,8 @@ class AppListRow extends StatelessWidget {
     this.onPressed,
     this.minHeight = AppSize.listRow,
     this.showDivider = false,
+    this.titleStyle,
+    this.trailingGap = AppSpacing.s12,
   });
 
   final String title;
@@ -26,6 +28,8 @@ class AppListRow extends StatelessWidget {
   final VoidCallback? onPressed;
   final double minHeight;
   final bool showDivider;
+  final TextStyle? titleStyle;
+  final double trailingGap;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +52,7 @@ class AppListRow extends StatelessWidget {
               ],
               Expanded(child: _copy()),
               if (trailing != null) ...[
-                const SizedBox(width: AppSpacing.s12),
+                SizedBox(width: trailingGap),
                 trailing!,
               ],
             ],
@@ -63,7 +67,7 @@ class AppListRow extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: AppTextStyles.body()),
+        Text(title, style: titleStyle ?? AppTextStyles.body()),
         if (detail != null) ...[
           const SizedBox(height: AppSpacing.s4),
           detail!,
