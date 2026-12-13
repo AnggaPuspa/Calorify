@@ -18,9 +18,11 @@ class AppListRow extends StatelessWidget {
     this.showDivider = false,
     this.titleStyle,
     this.trailingGap = AppSpacing.s12,
+    this.eyebrow,
   });
 
   final String title;
+  final String? eyebrow;
   final String? subtitle;
   final Widget? detail;
   final Widget? leading;
@@ -67,6 +69,7 @@ class AppListRow extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (eyebrow != null) Text(eyebrow!, style: AppTextStyles.subhead()),
         Text(title, style: titleStyle ?? AppTextStyles.body()),
         if (detail != null) ...[
           const SizedBox(height: AppSpacing.s4),
