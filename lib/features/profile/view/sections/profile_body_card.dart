@@ -51,6 +51,7 @@ class ProfileBodyCard extends StatelessWidget {
         icon: AppIconName.scaleMassOutline,
       ),
       showDivider: true,
+      showChevron: true,
       onPressed: onEditBody,
     ),
     _row(
@@ -61,6 +62,7 @@ class ProfileBodyCard extends StatelessWidget {
         icon: AppIconName.figureWalk,
       ),
       showDivider: true,
+      showChevron: true,
       onPressed: onEditActivity,
     ),
   ];
@@ -74,6 +76,7 @@ class ProfileBodyCard extends StatelessWidget {
         icon: AppIconName.target,
       ),
       showDivider: false,
+      showChevron: true,
       onPressed: onEditGoal,
     );
   }
@@ -83,15 +86,29 @@ class ProfileBodyCard extends StatelessWidget {
     required String value,
     required Widget badge,
     required bool showDivider,
+    bool showChevron = false,
     VoidCallback? onPressed,
   }) {
     return AppListRow(
       eyebrow: eyebrow,
       title: value,
       leading: badge,
+      trailing: showChevron ? const _BodyChevron() : null,
       onPressed: onPressed,
       minHeight: AppSize.listRow,
       showDivider: showDivider,
+    );
+  }
+}
+
+class _BodyChevron extends StatelessWidget {
+  const _BodyChevron();
+
+  @override
+  Widget build(BuildContext context) {
+    return const AppIcon(
+      AppIconName.chevronRight,
+      color: AppColors.textSecondary,
     );
   }
 }
