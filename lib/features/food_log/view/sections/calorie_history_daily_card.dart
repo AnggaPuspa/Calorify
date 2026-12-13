@@ -2,8 +2,6 @@ import 'package:calorify/features/food_log/view_model/calorie_history_view_model
 import 'package:calorify/shared/design/design.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'calorie_empty_hint.dart';
-
 class CalorieHistoryDailyCard extends StatelessWidget {
   const CalorieHistoryDailyCard({
     super.key,
@@ -28,19 +26,13 @@ class CalorieHistoryDailyCard extends StatelessWidget {
       children: [
         const AppH2('Catatan per hari'),
         const SizedBox(height: AppSpacing.s4),
-        if (rows.isEmpty)
-          const CalorieEmptyHint(
-            title: 'Belum ada catatan',
-            message: 'Hari yang sudah dicatat akan tampil di daftar ini.',
-          )
-        else
-          for (var index = 0; index < rows.length; index++)
-            AppHistoryRow(
-              value: rows[index].value,
-              meta: rows[index].meta,
-              onPressed: () => onOpenDay(rows[index].day),
-              showDivider: index < rows.length - 1,
-            ),
+        for (var index = 0; index < rows.length; index++)
+          AppHistoryRow(
+            value: rows[index].value,
+            meta: rows[index].meta,
+            onPressed: () => onOpenDay(rows[index].day),
+            showDivider: index < rows.length - 1,
+          ),
       ],
     );
   }
