@@ -1,5 +1,6 @@
 import 'package:calorify/app/calorie_database.dart';
 import 'package:calorify/features/food_log/food_log.dart';
+import 'package:calorify/features/weight_history/weight_history.dart';
 import 'package:calorify/shared/design/design.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -26,6 +27,9 @@ class _HomeShellState extends State<HomeShell> {
     meals: widget.store.meals,
     calorieTarget: widget.calorieTarget,
   );
+  late final WeightViewModel _weight = WeightViewModel(
+    weights: widget.store.weights,
+  );
   AppTab _tab = AppTab.today;
   var _ready = false;
 
@@ -37,6 +41,7 @@ class _HomeShellState extends State<HomeShell> {
 
   Future<void> _load() async {
     await _today.reload();
+    await _weight.reload();
     if (!mounted) return;
     setState(() => _ready = true);
   }
@@ -58,6 +63,17 @@ class _HomeShellState extends State<HomeShell> {
     if (!_ready) {
       return const Center(
         child: CircularProgressIndicator(color: AppColors.brand),
+      );
+    }
+    if (_tab == AppTab.weight) {
+      return ListenableBuilder(
+        listenable: _weight,
+        builder: (context, _) {
+          return WeightPage(
+            model: _weight,
+            onSeeAll: () {},
+          );
+        },
       );
     }
     return ListenableBuilder(
@@ -131,7 +147,8 @@ class _HomeShellState extends State<HomeShell> {
   }
 
   void _selectTab(AppTab tab) {
-    if (tab != AppTab.today) return;
+    if (tab == AppTab.profile) return;
     setState(() => _tab = tab);
+    if (tab == AppTab.weight) _weight.reload();
   }
 }
