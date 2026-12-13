@@ -1,5 +1,7 @@
 import 'package:calorify/features/calorie_target/calorie_target.dart';
+import 'package:calorify/features/profile/logic/activity_level.dart';
 import 'package:calorify/features/profile/logic/body_profile.dart';
+import 'package:calorify/features/profile/logic/calorie_goal.dart';
 import 'package:calorify/features/profile/logic/physical_data_draft.dart';
 import 'package:calorify/features/profile/logic/profile_summary.dart';
 import 'package:calorify/features/profile/storage/profile_repository.dart';
@@ -21,15 +23,31 @@ class ProfileViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<int?> savePhysicalData(PhysicalDataDraft draft) async {
+  Future<int?> savePhysicalData(PhysicalDataDraft draft) {
+    return _replace(
+      (current) => current.copyWith(
+        sex: draft.sex,
+        ageYears: draft.ageYears,
+        heightCm: draft.heightCm,
+        weightKg: draft.weightKg,
+      ),
+    );
+  }
+
+  Future<int?> saveActivity(ActivityLevel level) {
+    return _replace((current) => current.copyWith(activityLevel: level));
+  }
+
+  Future<int?> saveGoal(CalorieGoal goal) {
+    return _replace((current) => current.copyWith(goal: goal));
+  }
+
+  Future<int?> _replace(
+    BodyProfile Function(BodyProfile current) change,
+  ) async {
     final current = profile;
     if (current == null) return null;
-    final next = current.copyWith(
-      sex: draft.sex,
-      ageYears: draft.ageYears,
-      heightCm: draft.heightCm,
-      weightKg: draft.weightKg,
-    );
+    final next = change(current);
     await _profiles.save(next);
     await reload();
     return CalorieTargetCalculator().calculate(next).calorieTarget;
