@@ -3,13 +3,22 @@ import 'package:calorify/app/launch_gate.dart';
 import 'package:calorify/app/open_calorie_store.dart';
 import 'package:calorify/features/launch/launch.dart';
 import 'package:calorify/shared/design/design.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  GoogleFonts.config.allowRuntimeFetching = false;
+  LicenseRegistry.addLicense(_plusJakartaSansLicense);
   SystemChrome.setSystemUIOverlayStyle(_navigationBar);
   runApp(const CalorifyApp());
+}
+
+Stream<LicenseEntry> _plusJakartaSansLicense() async* {
+  final license = await rootBundle.loadString('assets/fonts/OFL.txt');
+  yield LicenseEntryWithLineBreaks(const ['Plus Jakarta Sans'], license);
 }
 
 const _navigationBar = SystemUiOverlayStyle(
