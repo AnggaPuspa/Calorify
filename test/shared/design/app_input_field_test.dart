@@ -39,4 +39,34 @@ void main() {
     expect(suffix.bottom, lessThanOrEqualTo(field.bottom));
     expect(value.right, lessThan(suffix.left));
   });
+
+  testWidgets('bidang baca-saja merespons tap di seluruh tinggi kontrol', (
+    tester,
+  ) async {
+    final controller = TextEditingController(text: 'Sab, 12 Des');
+    addTearDown(controller.dispose);
+    var taps = 0;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: SizedBox(
+              width: 350,
+              child: AppInputField(
+                controller: controller,
+                label: 'Tanggal',
+                readOnly: true,
+                onTap: () => taps += 1,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    final field = tester.getRect(find.byType(DecoratedBox));
+    await tester.tapAt(Offset(field.right - 24, field.center.dy));
+    expect(taps, 1);
+  });
 }
