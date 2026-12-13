@@ -36,7 +36,10 @@ class WeightHistoryCard extends StatelessWidget {
           )
         else ...[
           for (final row in rows)
-            AppWeightListRow(title: row.title, value: row.value),
+            AppWeightListRow(
+              title: row.dayLabel,
+              value: row.kilogramLabel,
+            ),
           AppListRow(
             title: model.seeAllLabel,
             minHeight: AppSize.listRow,
