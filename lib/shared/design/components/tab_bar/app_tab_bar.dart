@@ -26,30 +26,11 @@ class AppTabBar extends StatelessWidget {
         color: AppColors.surface,
         border: Border(top: BorderSide(color: AppColors.hairline)),
       ),
-      child: Column(
+      child: Row(
         children: [
-          SizedBox(
-            height: AppSize.control56,
-            child: Row(
-              children: [
-                _tab(AppTab.today, 'Hari Ini', AppIconName.homeFill, AppIconName.homeOutline),
-                _tab(AppTab.weight, 'Berat', AppIconName.scaleMassFill, AppIconName.scaleMassOutline),
-                _tab(AppTab.profile, 'Profil', AppIconName.personCircleFill, AppIconName.personOutline),
-              ],
-            ),
-          ),
-          const Spacer(),
-          Container(
-            width: AppSize.homeIndicatorWidth,
-            height: AppSize.homeIndicatorHeight,
-            decoration: BoxDecoration(
-              color: AppColors.textPrimary,
-              borderRadius: BorderRadius.circular(
-                AppSize.homeIndicatorHeight / 2,
-              ),
-            ),
-          ),
-          const SizedBox(height: AppSpacing.s8),
+          _tab(AppTab.today, 'Hari Ini', AppIconName.homeFill, AppIconName.homeOutline),
+          _tab(AppTab.weight, 'Berat', AppIconName.scaleMassFill, AppIconName.scaleMassOutline),
+          _tab(AppTab.profile, 'Profil', AppIconName.personCircleFill, AppIconName.personOutline),
         ],
       ),
     );
