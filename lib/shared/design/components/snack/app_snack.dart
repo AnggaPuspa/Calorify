@@ -3,11 +3,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../icons/app_icon.dart';
 import '../../tokens/app_colors.dart';
 import '../../tokens/app_radius.dart';
-import '../../tokens/app_size.dart';
 import '../../tokens/app_spacing.dart';
 import '../../typography/app_text_styles.dart';
+import '../icon_badge/app_icon_badge.dart';
 
 enum AppSnackKind { success, error }
+
+const _successVisible = Duration(milliseconds: 1500);
+const _errorVisible = Duration(milliseconds: 4000);
 
 class AppSnack {
   const AppSnack._();
@@ -27,45 +30,44 @@ class AppSnack {
   }) {
     final messenger = ScaffoldMessenger.of(context);
     messenger.hideCurrentSnackBar();
-    messenger.showSnackBar(
-      SnackBar(
-        behavior: SnackBarBehavior.floating,
-        backgroundColor: _fill(kind),
-        elevation: 0,
-        margin: const EdgeInsets.fromLTRB(
-          AppSpacing.s20,
-          AppSpacing.s8,
-          AppSpacing.s20,
-          AppSpacing.s16,
-        ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.card),
-        ),
-        content: Row(
-          children: [
-            AppIcon(_icon(kind), color: _ink(kind), size: AppSize.icon20),
-            const SizedBox(width: AppSpacing.s8),
-            Expanded(
-              child: Text(message, style: AppTextStyles.body(color: _ink(kind))),
-            ),
-          ],
-        ),
+    messenger.showSnackBar(_bar(message, kind));
+  }
+
+  static SnackBar _bar(String message, AppSnackKind kind) {
+    return SnackBar(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: AppColors.surface,
+      elevation: 0,
+      duration: kind == AppSnackKind.success ? _successVisible : _errorVisible,
+      margin: const EdgeInsets.fromLTRB(
+        AppSpacing.s20,
+        AppSpacing.s8,
+        AppSpacing.s20,
+        AppSpacing.s16,
       ),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.s16,
+        vertical: AppSpacing.s12,
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        side: const BorderSide(color: AppColors.hairline),
+      ),
+      content: _copy(message, kind),
     );
   }
 
-  static Color _fill(AppSnackKind kind) {
-    if (kind == AppSnackKind.success) return AppColors.brandTint;
-    return AppColors.fillSubtle;
-  }
-
-  static Color _ink(AppSnackKind kind) {
-    if (kind == AppSnackKind.success) return AppColors.brand;
-    return AppColors.textPrimary;
-  }
-
-  static AppIconName _icon(AppSnackKind kind) {
-    if (kind == AppSnackKind.success) return AppIconName.checkmark;
-    return AppIconName.info;
+  static Widget _copy(String message, AppSnackKind kind) {
+    final saved = kind == AppSnackKind.success;
+    return Row(
+      children: [
+        AppIconBadge(
+          tone: saved ? AppBadgeTone.weight : AppBadgeTone.summary,
+          icon: saved ? AppIconName.checkmark : AppIconName.info,
+        ),
+        const SizedBox(width: AppSpacing.s16),
+        Expanded(child: Text(message, style: AppTextStyles.body())),
+      ],
+    );
   }
 }
