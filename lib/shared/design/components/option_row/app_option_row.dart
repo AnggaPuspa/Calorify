@@ -15,12 +15,14 @@ class AppOptionRow extends StatelessWidget {
     this.subtitle,
     this.selected = false,
     this.height = AppSize.control56,
+    this.markColor = AppColors.textPrimary,
   });
 
   final String title;
   final String? subtitle;
   final bool selected;
   final double height;
+  final Color markColor;
   final VoidCallback? onPressed;
 
   @override
@@ -40,9 +42,9 @@ class AppOptionRow extends StatelessWidget {
                 Expanded(child: _labels()),
                 if (selected) ...[
                   const SizedBox(width: AppSpacing.s12),
-                  const AppIcon(
+                  AppIcon(
                     AppIconName.checkmark,
-                    color: AppColors.textPrimary,
+                    color: markColor,
                     size: AppSize.icon24,
                   ),
                 ],
