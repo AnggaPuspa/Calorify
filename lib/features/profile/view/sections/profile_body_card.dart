@@ -3,10 +3,18 @@ import 'package:calorify/shared/design/design.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ProfileBodyCard extends StatelessWidget {
-  const ProfileBodyCard({super.key, required this.summary, this.onEditBody});
+  const ProfileBodyCard({
+    super.key,
+    required this.summary,
+    this.onEditBody,
+    this.onEditActivity,
+    this.onEditGoal,
+  });
 
   final ProfileSummary summary;
   final VoidCallback? onEditBody;
+  final VoidCallback? onEditActivity;
+  final VoidCallback? onEditGoal;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +31,9 @@ class ProfileBodyCard extends StatelessWidget {
     );
   }
 
-  List<Widget> _rows() => [
+  List<Widget> _rows() => [..._measuredRows(), _goalRow()];
+
+  List<Widget> _measuredRows() => [
     _row(
       eyebrow: 'Jenis kelamin',
       value: summary.sexLabel,
@@ -51,8 +61,12 @@ class ProfileBodyCard extends StatelessWidget {
         icon: AppIconName.figureWalk,
       ),
       showDivider: true,
+      onPressed: onEditActivity,
     ),
-    _row(
+  ];
+
+  Widget _goalRow() {
+    return _row(
       eyebrow: 'Tujuan',
       value: summary.goalLabel,
       badge: const AppIconBadge(
@@ -60,8 +74,9 @@ class ProfileBodyCard extends StatelessWidget {
         icon: AppIconName.target,
       ),
       showDivider: false,
-    ),
-  ];
+      onPressed: onEditGoal,
+    );
+  }
 
   Widget _row({
     required String eyebrow,
@@ -76,12 +91,7 @@ class ProfileBodyCard extends StatelessWidget {
       leading: badge,
       onPressed: onPressed,
       minHeight: AppSize.listRow,
-      trailingGap: AppSpacing.s16,
       showDivider: showDivider,
-      trailing: const AppIcon(
-        AppIconName.chevronRight,
-        color: AppColors.textSecondary,
-      ),
     );
   }
 }
