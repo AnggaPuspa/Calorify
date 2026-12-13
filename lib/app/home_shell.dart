@@ -1,4 +1,5 @@
 import 'package:calorify/app/calorie_database.dart';
+import 'package:calorify/app/profile_edits.dart';
 import 'package:calorify/features/food_log/food_log.dart';
 import 'package:calorify/features/profile/profile.dart';
 import 'package:calorify/features/weight_history/weight_history.dart';
@@ -33,6 +34,11 @@ class _HomeShellState extends State<HomeShell> {
   );
   late final ProfileViewModel _profile = ProfileViewModel(
     profiles: widget.store.profiles,
+  );
+  late final ProfileEdits _edits = ProfileEdits(
+    today: _today,
+    history: _history,
+    profile: _profile,
   );
   AppTab _tab = AppTab.today;
   var _ready = false;
@@ -76,7 +82,9 @@ class _HomeShellState extends State<HomeShell> {
         builder: (context, _) {
           return ProfilePage(
             summary: _profile.summary,
-            onEditBody: _editPhysicalData,
+            onEditBody: () => _edits.editBody(context),
+            onEditActivity: () => _edits.editActivity(context),
+            onEditGoal: () => _edits.editGoal(context),
           );
         },
       );
@@ -170,25 +178,6 @@ class _HomeShellState extends State<HomeShell> {
         },
       ),
     );
-  }
-
-  Future<void> _editPhysicalData() async {
-    final current = _profile.profile;
-    if (current == null) return;
-    await showEditPhysicalDataSheet(
-      context,
-      profile: current,
-      onSave: _savePhysicalData,
-    );
-  }
-
-  Future<void> _savePhysicalData(PhysicalDataDraft draft) async {
-    final target = await _profile.savePhysicalData(draft);
-    if (target == null || !mounted) return;
-    await _today.applyCalorieTarget(target);
-    await _history.applyCalorieTarget(target);
-    if (!mounted) return;
-    AppSnack.success(context, 'Data fisik disimpan.');
   }
 
   void _selectTab(AppTab tab) {
