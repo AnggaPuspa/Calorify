@@ -19,6 +19,7 @@ enum AppIconName {
   bolt('bolt'),
   clock('clock'),
   arrowDownRight('arrow_down_right'),
+  arrowUpRight('arrow_up_right'),
   chevronRight('chevron_right'),
   homeOutline('home_outline'),
   scaleMassOutline('scale_mass_outline'),
