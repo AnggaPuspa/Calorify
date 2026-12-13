@@ -122,4 +122,61 @@ void main() {
     await store.close();
     await directory.delete(recursive: true);
   });
+
+  test('lima favorit awal tetap masuk meski sudah ada favorit lain', () async {
+    final directory = await Directory.systemTemp.createTemp('calorify');
+    final path = '${directory.path}${Platform.pathSeparator}calorify.db';
+    final store = CalorieDatabase(path: path, factory: databaseFactoryFfi);
+    await store.open();
+    await store.favorites.add(
+      FavoriteMeal(id: 'nasi-goreng', name: 'Nasi goreng', calories: 450),
+    );
+    final day = DateTime(2026, 12, 12);
+    final model = LogFoodViewModel(
+      meals: store.meals,
+      favorites: store.favorites,
+      session: MealSession.breakfast,
+      day: day,
+    );
+    await model.reload();
+
+    expect(model.favorites.map((meal) => meal.name), [
+      'Nasi goreng',
+      'Nasi putih',
+      'Telur rebus',
+      'Pisang',
+      'Tempe goreng',
+      'Es teh manis',
+    ]);
+    expect(await store.meals.totalCaloriesOn(day), 0);
+
+    await store.close();
+    await directory.delete(recursive: true);
+  });
+
+  test('ketukan ganda pada favorit yang sama hanya mencatat sekali', () async {
+    final directory = await Directory.systemTemp.createTemp('calorify');
+    final path = '${directory.path}${Platform.pathSeparator}calorify.db';
+    final store = CalorieDatabase(path: path, factory: databaseFactoryFfi);
+    await store.open();
+    final day = DateTime(2026, 12, 13, 20);
+    final model = LogFoodViewModel(
+      meals: store.meals,
+      favorites: store.favorites,
+      session: MealSession.dinner,
+      day: day,
+    );
+    await model.reload();
+    final favorite = model.favorites.first;
+    await Future.wait([
+      model.addFavorite(favorite),
+      model.addFavorite(favorite),
+    ]);
+
+    expect(await store.meals.mealsOn(day), hasLength(1));
+    expect(model.isFavoriteLogged(favorite), isTrue);
+
+    await store.close();
+    await directory.delete(recursive: true);
+  });
 }
