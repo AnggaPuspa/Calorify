@@ -11,6 +11,7 @@ void main() {
     expect(result.basalMetabolicRate, 1617.5);
     expect(result.totalDailyEnergyExpenditure, 2507);
     expect(result.calorieTarget, 2007);
+    expect(result.targetBeforeFloor, isNull);
   });
 
   test('wanita 20 tahun, 155 cm, 48 kg, aktivitas jarang', () {
@@ -19,6 +20,7 @@ void main() {
     expect(result.basalMetabolicRate, 1187.75);
     expect(result.totalDailyEnergyExpenditure, 1425);
     expect(result.calorieTarget, minCaloriesFemale);
+    expect(result.targetBeforeFloor, 925);
   });
 
   test('target turun berat pria tidak boleh di bawah 1500', () {
@@ -28,6 +30,7 @@ void main() {
 
     expect(result.totalDailyEnergyExpenditure, 1941);
     expect(result.calorieTarget, minCaloriesMale);
+    expect(result.targetBeforeFloor, 1441);
   });
 
   test('menjaga memakai TDEE, naik berat menambah 500', () {
@@ -47,7 +50,9 @@ void main() {
     );
 
     expect(maintain.calorieTarget, 857);
+    expect(maintain.targetBeforeFloor, isNull);
     expect(loss.calorieTarget, minCaloriesFemale);
+    expect(loss.targetBeforeFloor, 357);
   });
 
   test('faktor aktivitas ringan dan berat ikut dibulatkan', () {
