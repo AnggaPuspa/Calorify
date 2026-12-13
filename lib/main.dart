@@ -3,12 +3,21 @@ import 'package:calorify/app/launch_gate.dart';
 import 'package:calorify/app/open_calorie_store.dart';
 import 'package:calorify/features/launch/launch.dart';
 import 'package:calorify/shared/design/design.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setSystemUIOverlayStyle(_navigationBar);
   runApp(const CalorifyApp());
 }
+
+const _navigationBar = SystemUiOverlayStyle(
+  systemNavigationBarColor: AppColors.surface,
+  systemNavigationBarDividerColor: AppColors.surface,
+  systemNavigationBarIconBrightness: Brightness.dark,
+  systemNavigationBarContrastEnforced: false,
+);
 
 class CalorifyApp extends StatefulWidget {
   const CalorifyApp({super.key});
