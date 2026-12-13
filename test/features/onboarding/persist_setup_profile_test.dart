@@ -24,11 +24,15 @@ void main() {
         heightCm: 170,
         weightKg: 65,
       ),
+      activityLevel: ActivityLevel.moderate,
+      goal: CalorieGoal.loseWeight,
       recordedOn: DateTime(2026, 12, 12),
     );
 
     expect(result.calorieTarget, 2007);
     expect((await store.profiles.read())?.weightKg, 65);
+    expect((await store.profiles.read())?.activityLevel, ActivityLevel.moderate);
+    expect((await store.profiles.read())?.goal, CalorieGoal.loseWeight);
     expect((await store.weights.latest())?.kilograms, 65);
 
     await persistSetupProfile(
@@ -40,8 +44,12 @@ void main() {
         heightCm: 170,
         weightKg: 65,
       ),
+      activityLevel: ActivityLevel.rare,
+      goal: CalorieGoal.maintainWeight,
       recordedOn: DateTime(2026, 12, 12),
     );
+    expect((await store.profiles.read())?.activityLevel, ActivityLevel.rare);
+    expect((await store.profiles.read())?.goal, CalorieGoal.maintainWeight);
     expect(await store.weights.entries(), hasLength(1));
 
     await store.close();
