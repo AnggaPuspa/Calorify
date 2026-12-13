@@ -4,8 +4,6 @@ import 'package:calorify/shared/design/design.dart';
 import 'package:calorify/shared/format/format.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'calorie_empty_hint.dart';
-
 class RecentMealsSheet extends StatelessWidget {
   const RecentMealsSheet({
     super.key,
@@ -22,10 +20,7 @@ class RecentMealsSheet extends StatelessWidget {
     return AppBottomSheet(
       title: 'Terakhir dimakan',
       child: rows.isEmpty
-          ? const CalorieEmptyHint(
-              title: 'Belum ada catatan',
-              message: 'Makanan yang baru dicatat akan muncul di sini.',
-            )
+          ? const SizedBox.shrink()
           : Column(
               mainAxisSize: MainAxisSize.min,
               children: [
