@@ -11,6 +11,7 @@ class AppTopBar extends StatelessWidget {
     super.key,
     required this.title,
     this.trailing,
+    this.trailingAction,
   }) : detail = false,
        onBack = null;
 
@@ -19,10 +20,12 @@ class AppTopBar extends StatelessWidget {
     required this.title,
     required this.onBack,
     this.trailing,
+    this.trailingAction,
   }) : detail = true;
 
   final String title;
   final String? trailing;
+  final Widget? trailingAction;
   final bool detail;
   final VoidCallback? onBack;
 
@@ -38,7 +41,9 @@ class AppTopBar extends StatelessWidget {
               onPressed: onBack,
             ),
           Expanded(child: AppH1(title)),
-          if (trailing != null)
+          if (trailingAction != null)
+            trailingAction!
+          else if (trailing != null)
             Text(trailing!, style: AppTextStyles.subhead()),
         ],
       ),
