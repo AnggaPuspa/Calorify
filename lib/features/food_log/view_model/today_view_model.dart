@@ -31,7 +31,7 @@ class TodayViewModel extends ChangeNotifier {
        day = day ?? DateTime.now();
 
   final MealRepository _meals;
-  final int calorieTarget;
+  int calorieTarget;
   final DateTime day;
 
   List<TodayMealRowData> mealRows = const [];
@@ -45,6 +45,11 @@ class TodayViewModel extends ChangeNotifier {
   String get eatenText => formatEnergyNumber(eatenCalories);
 
   String get dateLabel => shortCalendarLabel(day);
+
+  Future<void> applyCalorieTarget(int target) async {
+    calorieTarget = target;
+    await reload();
+  }
 
   Future<void> reload() async {
     final entries = await _meals.mealsOn(day);
