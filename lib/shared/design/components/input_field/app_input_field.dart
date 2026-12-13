@@ -19,6 +19,7 @@ class AppInputField extends StatelessWidget {
     this.onTap,
     this.keyboardType,
     this.readOnly = false,
+    this.error,
   });
 
   final TextEditingController controller;
@@ -30,6 +31,7 @@ class AppInputField extends StatelessWidget {
   final VoidCallback? onTap;
   final TextInputType? keyboardType;
   final bool readOnly;
+  final String? error;
 
   @override
   Widget build(BuildContext context) {
@@ -50,6 +52,13 @@ class AppInputField extends StatelessWidget {
           keyboardType: keyboardType,
           readOnly: readOnly,
         ),
+        if (error != null) ...[
+          const SizedBox(height: AppSpacing.s4),
+          Text(
+            error!,
+            style: AppTextStyles.subhead(color: AppColors.summary),
+          ),
+        ],
       ],
     );
   }
