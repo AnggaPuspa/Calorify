@@ -11,8 +11,8 @@ List<FavoriteMeal> starterFavoriteMeals() {
 }
 
 Future<void> ensureStarterFavorites(FavoriteMealRepository favorites) async {
-  if ((await favorites.meals()).isNotEmpty) return;
   for (final meal in starterFavoriteMeals()) {
+    if (await favorites.findById(meal.id) != null) continue;
     await favorites.add(meal);
   }
 }
