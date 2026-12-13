@@ -63,18 +63,7 @@ class _PhysicalDataPageState extends State<PhysicalDataPage> {
           const AppH1('Data fisik'),
           const SizedBox(height: AppSpacing.s24),
           PhysicalDataForm(model: _model),
-          if (_model.errorMessage != null) _error(_model.errorMessage!),
         ],
-      ),
-    );
-  }
-
-  Widget _error(String message) {
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.s8),
-      child: Text(
-        message,
-        style: AppTextStyles.subhead(color: AppColors.summary),
       ),
     );
   }
