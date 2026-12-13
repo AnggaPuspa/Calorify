@@ -120,6 +120,38 @@ void main() {
     await directory.delete(recursive: true);
   });
 
+  test('hapus data mengosongkan profil, makanan, berat, dan favorit', () async {
+    final directory = await Directory.systemTemp.createTemp('calorify');
+    final path = '${directory.path}${Platform.pathSeparator}calorify.db';
+    final today = DateTime(2026, 12, 12);
+    final store = CalorieDatabase(path: path, factory: databaseFactoryFfi);
+    await store.open();
+    await store.profiles.save(_male());
+    await store.meals.add(
+      MealEntry(
+        id: 'pagi',
+        name: 'Nasi',
+        calories: 200,
+        eatenOn: today,
+        session: MealSession.breakfast,
+      ),
+    );
+    await store.weights.add(WeightEntry(day: today, kilograms: 65));
+    await store.favorites.add(
+      FavoriteMeal(id: 'nasi', name: 'Nasi', calories: 200),
+    );
+
+    await store.clear();
+
+    expect(await store.profiles.read(), isNull);
+    expect(await store.meals.mealsOn(today), isEmpty);
+    expect(await store.weights.entries(), isEmpty);
+    expect(await store.favorites.meals(), isEmpty);
+
+    await store.close();
+    await directory.delete(recursive: true);
+  });
+
   test('database yang belum dibuka tidak bisa dibaca', () {
     final store = CalorieDatabase(
       path: 'unused.db',
