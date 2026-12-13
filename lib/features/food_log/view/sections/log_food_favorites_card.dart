@@ -3,8 +3,6 @@ import 'package:calorify/features/food_log/view_model/log_food_view_model.dart';
 import 'package:calorify/shared/design/design.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'calorie_empty_hint.dart';
-
 class LogFoodFavoritesCard extends StatelessWidget {
   const LogFoodFavoritesCard({
     super.key,
@@ -31,14 +29,8 @@ class LogFoodFavoritesCard extends StatelessWidget {
       children: [
         const AppH2('Favorit'),
         const SizedBox(height: AppSpacing.s4),
-        if (rows.isEmpty)
-          const CalorieEmptyHint(
-            title: 'Tidak ada favorit',
-            message: 'Coba kata lain, atau catat lewat input manual.',
-          )
-        else
-          for (var index = 0; index < rows.length; index++)
-            _row(rows[index], showDivider: index < rows.length - 1),
+        for (var index = 0; index < rows.length; index++)
+          _row(rows[index], showDivider: index < rows.length - 1),
       ],
     );
   }
