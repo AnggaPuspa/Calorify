@@ -1,6 +1,7 @@
 import 'package:calorify/features/weight_history/logic/weight_draft.dart';
 import 'package:calorify/features/weight_history/logic/weight_entry.dart';
 import 'package:calorify/features/weight_history/logic/weight_number_format.dart';
+import 'package:calorify/features/weight_history/logic/rising_weight_days.dart';
 import 'package:calorify/features/weight_history/logic/weight_trend.dart';
 import 'package:calorify/features/weight_history/storage/weight_repository.dart';
 import 'package:calorify/shared/format/format.dart';
@@ -54,6 +55,11 @@ class WeightViewModel extends ChangeNotifier {
     if (entries.isEmpty) return null;
     return _chartLabel(entries.last);
   }
+
+  List<String?> get chartRiseLabels => [
+    for (final day in risingWeightDays(entries))
+      day == null ? null : shortDayMonthLabel(day),
+  ];
 
   List<WeightHistoryRow> get historyRows => [
     for (final entry in entries.reversed) _row(entry),
