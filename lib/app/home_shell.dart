@@ -1,5 +1,6 @@
 import 'package:calorify/app/calorie_database.dart';
 import 'package:calorify/features/food_log/food_log.dart';
+import 'package:calorify/features/profile/profile.dart';
 import 'package:calorify/features/weight_history/weight_history.dart';
 import 'package:calorify/shared/design/design.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,6 +31,9 @@ class _HomeShellState extends State<HomeShell> {
   late final WeightViewModel _weight = WeightViewModel(
     weights: widget.store.weights,
   );
+  late final ProfileViewModel _profile = ProfileViewModel(
+    profiles: widget.store.profiles,
+  );
   AppTab _tab = AppTab.today;
   var _ready = false;
 
@@ -42,6 +46,7 @@ class _HomeShellState extends State<HomeShell> {
   Future<void> _load() async {
     await _today.reload();
     await _weight.reload();
+    await _profile.reload();
     if (!mounted) return;
     setState(() => _ready = true);
   }
@@ -65,14 +70,17 @@ class _HomeShellState extends State<HomeShell> {
         child: CircularProgressIndicator(color: AppColors.brand),
       );
     }
+    if (_tab == AppTab.profile) {
+      return ListenableBuilder(
+        listenable: _profile,
+        builder: (context, _) => ProfilePage(summary: _profile.summary),
+      );
+    }
     if (_tab == AppTab.weight) {
       return ListenableBuilder(
         listenable: _weight,
         builder: (context, _) {
-          return WeightPage(
-            model: _weight,
-            onSeeAll: _openAllWeights,
-          );
+          return WeightPage(model: _weight, onSeeAll: _openAllWeights);
         },
       );
     }
@@ -160,8 +168,8 @@ class _HomeShellState extends State<HomeShell> {
   }
 
   void _selectTab(AppTab tab) {
-    if (tab == AppTab.profile) return;
     setState(() => _tab = tab);
     if (tab == AppTab.weight) _weight.reload();
+    if (tab == AppTab.profile) _profile.reload();
   }
 }
