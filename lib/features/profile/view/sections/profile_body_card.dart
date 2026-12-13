@@ -3,9 +3,10 @@ import 'package:calorify/shared/design/design.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ProfileBodyCard extends StatelessWidget {
-  const ProfileBodyCard({super.key, required this.summary});
+  const ProfileBodyCard({super.key, required this.summary, this.onEditBody});
 
   final ProfileSummary summary;
+  final VoidCallback? onEditBody;
 
   @override
   Widget build(BuildContext context) {
@@ -22,57 +23,58 @@ class ProfileBodyCard extends StatelessWidget {
     );
   }
 
-  List<Widget> _rows() {
-    return [
-      _row(
-        eyebrow: 'Jenis kelamin',
-        value: summary.sexLabel,
-        badge: const AppIconBadge(
-          tone: AppBadgeTone.summary,
-          icon: AppIconName.personOutline,
-        ),
-        showDivider: true,
+  List<Widget> _rows() => [
+    _row(
+      eyebrow: 'Jenis kelamin',
+      value: summary.sexLabel,
+      badge: const AppIconBadge(
+        tone: AppBadgeTone.summary,
+        icon: AppIconName.personOutline,
       ),
-      _row(
-        eyebrow: 'Data fisik',
-        value: summary.bodyLabel,
-        badge: const AppIconBadge(
-          tone: AppBadgeTone.weight,
-          icon: AppIconName.scaleMassOutline,
-        ),
-        showDivider: true,
+      showDivider: true,
+    ),
+    _row(
+      eyebrow: 'Data fisik',
+      value: summary.bodyLabel,
+      badge: const AppIconBadge(
+        tone: AppBadgeTone.weight,
+        icon: AppIconName.scaleMassOutline,
       ),
-      _row(
-        eyebrow: 'Aktivitas',
-        value: summary.activityLabel,
-        badge: const AppIconBadge(
-          tone: AppBadgeTone.energy,
-          icon: AppIconName.figureWalk,
-        ),
-        showDivider: true,
+      showDivider: true,
+      onPressed: onEditBody,
+    ),
+    _row(
+      eyebrow: 'Aktivitas',
+      value: summary.activityLabel,
+      badge: const AppIconBadge(
+        tone: AppBadgeTone.energy,
+        icon: AppIconName.figureWalk,
       ),
-      _row(
-        eyebrow: 'Tujuan',
-        value: summary.goalLabel,
-        badge: const AppIconBadge(
-          tone: AppBadgeTone.energy,
-          icon: AppIconName.target,
-        ),
-        showDivider: false,
+      showDivider: true,
+    ),
+    _row(
+      eyebrow: 'Tujuan',
+      value: summary.goalLabel,
+      badge: const AppIconBadge(
+        tone: AppBadgeTone.energy,
+        icon: AppIconName.target,
       ),
-    ];
-  }
+      showDivider: false,
+    ),
+  ];
 
   Widget _row({
     required String eyebrow,
     required String value,
     required Widget badge,
     required bool showDivider,
+    VoidCallback? onPressed,
   }) {
     return AppListRow(
       eyebrow: eyebrow,
       title: value,
       leading: badge,
+      onPressed: onPressed,
       minHeight: AppSize.listRow,
       trailingGap: AppSpacing.s16,
       showDivider: showDivider,
