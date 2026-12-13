@@ -1,8 +1,7 @@
+import 'package:calorify/features/food_log/logic/meal_session.dart';
 import 'package:calorify/features/food_log/view_model/calorie_history_view_model.dart';
 import 'package:calorify/shared/design/design.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'calorie_empty_hint.dart';
 
 class CalorieHistoryDayCard extends StatelessWidget {
   const CalorieHistoryDayCard({super.key, required this.model});
@@ -22,16 +21,29 @@ class CalorieHistoryDayCard extends StatelessWidget {
       ),
       children: [
         _total(),
-        if (rows.isEmpty)
-          const CalorieEmptyHint(
-            title: 'Belum ada catatan',
-            message: 'Makanan yang dicatat hari ini akan muncul di sini.',
-          )
-        else
-          for (var index = 0; index < rows.length; index++)
-            _mealRow(context, rows[index], index < rows.length - 1),
+        ..._loggedRows(context, rows),
       ],
     );
+  }
+
+  List<Widget> _loggedRows(BuildContext context, List<HistoryMealRow> rows) {
+    if (rows.isEmpty) return _zeroSessions();
+    return [
+      for (var index = 0; index < rows.length; index++)
+        _mealRow(context, rows[index], index < rows.length - 1),
+    ];
+  }
+
+  List<Widget> _zeroSessions() {
+    final sessions = MealSession.values;
+    return [
+      for (var index = 0; index < sessions.length; index++)
+        AppMealRow(
+          title: sessions[index].label,
+          calories: '0 kkal',
+          showDivider: index < sessions.length - 1,
+        ),
+    ];
   }
 
   Widget _mealRow(
