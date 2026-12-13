@@ -7,5 +7,7 @@ export 'logic/profile_summary.dart';
 export 'logic/sex.dart';
 export 'storage/profile_repository.dart';
 export 'view/pages/profile_page.dart';
+export 'view/sections/edit_activity_sheet.dart';
+export 'view/sections/edit_goal_sheet.dart';
 export 'view/sections/edit_physical_data_sheet.dart';
 export 'view_model/profile_view_model.dart';
