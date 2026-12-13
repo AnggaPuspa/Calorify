@@ -71,7 +71,7 @@ class _HomeShellState extends State<HomeShell> {
         builder: (context, _) {
           return WeightPage(
             model: _weight,
-            onSeeAll: () {},
+            onSeeAll: _openAllWeights,
           );
         },
       );
@@ -124,6 +124,19 @@ class _HomeShellState extends State<HomeShell> {
         builder: (routeContext) {
           return LogFoodPage(
             model: model,
+            onBack: () => Navigator.of(routeContext).pop(),
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void> _openAllWeights() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (routeContext) {
+          return AllWeightHistoryPage(
+            model: _weight,
             onBack: () => Navigator.of(routeContext).pop(),
           );
         },
