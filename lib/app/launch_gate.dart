@@ -67,7 +67,17 @@ class _LaunchGateState extends State<LaunchGate> {
     return HomeShell(
       store: widget.store,
       calorieTarget: CalorieTargetCalculator().calculate(profile).calorieTarget,
+      onReset: _reset,
     );
+  }
+
+  Future<void> _reset() async {
+    await widget.store.clear();
+    if (!mounted) return;
+    setState(() {
+      _profile = null;
+      _error = null;
+    });
   }
 
   void _openPhysicalData(BuildContext context) {
