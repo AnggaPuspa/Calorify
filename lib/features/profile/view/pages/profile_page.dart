@@ -3,6 +3,7 @@ import 'package:calorify/shared/design/design.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../sections/profile_body_card.dart';
+import '../sections/profile_reset_card.dart';
 import '../sections/profile_target_card.dart';
 
 class ProfilePage extends StatelessWidget {
@@ -12,12 +13,14 @@ class ProfilePage extends StatelessWidget {
     this.onEditBody,
     this.onEditActivity,
     this.onEditGoal,
+    this.onDelete,
   });
 
   final ProfileSummary? summary;
   final VoidCallback? onEditBody;
   final VoidCallback? onEditActivity;
   final VoidCallback? onEditGoal;
+  final Future<void> Function()? onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +45,10 @@ class ProfilePage extends StatelessWidget {
             onEditActivity: onEditActivity,
             onEditGoal: onEditGoal,
           ),
+          if (onDelete != null) ...[
+            const SizedBox(height: AppSpacing.s16),
+            ProfileResetCard(onDelete: onDelete!),
+          ],
         ],
       ),
     );
