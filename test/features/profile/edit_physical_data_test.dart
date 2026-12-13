@@ -90,7 +90,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(saved, isFalse);
-    expect(find.textContaining('Umur "" tidak valid'), findsOneWidget);
+    expect(find.text('Masukkan umur.'), findsOneWidget);
   });
 }
 
