@@ -31,7 +31,13 @@ void main() {
     expect(model.trend?.downward, isTrue);
     expect(model.chartStartLabel, '12 Nov · 66,2');
     expect(model.chartEndLabel, '10 Des · 65,0');
-    expect(model.previewRows.map((row) => row.title), ['10 Des', '3 Des']);
+    expect(model.previewRows.map((row) => row.dayLabel), ['10 Des', '3 Des']);
+    expect(model.historyRows.map((row) => row.dayLabel), [
+      '10 Des',
+      '3 Des',
+      '12 Nov',
+    ]);
+    expect(model.historyRows.first.kilogramLabel, '65,0 kg');
     expect(model.seeAllLabel, 'Lihat semua (3)');
 
     await model.save(
