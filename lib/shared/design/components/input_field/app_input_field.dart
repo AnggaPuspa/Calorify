@@ -16,7 +16,9 @@ class AppInputField extends StatelessWidget {
     this.suffix,
     this.leading,
     this.onChanged,
+    this.onTap,
     this.keyboardType,
+    this.readOnly = false,
   });
 
   final TextEditingController controller;
@@ -25,7 +27,9 @@ class AppInputField extends StatelessWidget {
   final String? suffix;
   final AppIconName? leading;
   final ValueChanged<String>? onChanged;
+  final VoidCallback? onTap;
   final TextInputType? keyboardType;
+  final bool readOnly;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +46,7 @@ class AppInputField extends StatelessWidget {
   }
 
   Widget _field() {
-    return Container(
+    final field = Container(
       height: AppSize.control56,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
       decoration: BoxDecoration(
@@ -67,24 +71,36 @@ class AppInputField extends StatelessWidget {
         ],
       ),
     );
+    if (!readOnly || onTap == null) return field;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: field,
+    );
   }
 
   Widget _editor() {
-    return TextField(
-      controller: controller,
-      onChanged: onChanged,
-      keyboardType: keyboardType,
-      maxLines: 1,
-      style: AppTextStyles.body(),
-      cursorColor: AppColors.brand,
-      decoration: InputDecoration(
-        hintText: placeholder,
-        hintStyle: AppTextStyles.body(color: AppColors.textSecondary),
-        isCollapsed: true,
-        contentPadding: EdgeInsets.zero,
-        border: InputBorder.none,
-        enabledBorder: InputBorder.none,
-        focusedBorder: InputBorder.none,
+    return IgnorePointer(
+      ignoring: readOnly && onTap != null,
+      child: TextField(
+        controller: controller,
+        onChanged: onChanged,
+        onTap: onTap,
+        readOnly: readOnly,
+        enableInteractiveSelection: !readOnly,
+        keyboardType: keyboardType,
+        maxLines: 1,
+        style: AppTextStyles.body(),
+        cursorColor: AppColors.brand,
+        decoration: InputDecoration(
+          hintText: placeholder,
+          hintStyle: AppTextStyles.body(color: AppColors.textSecondary),
+          isCollapsed: true,
+          contentPadding: EdgeInsets.zero,
+          border: InputBorder.none,
+          enabledBorder: InputBorder.none,
+          focusedBorder: InputBorder.none,
+        ),
       ),
     );
   }
