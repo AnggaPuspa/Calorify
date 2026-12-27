@@ -41,20 +41,24 @@ Calorify walks you through a short profile setup (sex, age, height, weight, acti
   </tr>
 </table>
 
-### Weight and profile
+### Weight
 
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/09-weight.jpg" width="200" alt="Weight"><br><sub>Weight</sub></td>
-    <td align="center"><img src="docs/screenshots/10-profile.jpg" width="200" alt="Profile"><br><sub>Profile</sub></td>
-    <td align="center"><img src="docs/screenshots/11-edit-physical.jpg" width="200" alt="Edit physical data"><br><sub>Edit physical data</sub></td>
-    <td align="center"><img src="docs/screenshots/12-edit-goal.jpg" width="200" alt="Edit goal"><br><sub>Edit goal</sub></td>
+    <td align="center"><img src="docs/screenshots/10-weight-history.jpg" width="200" alt="Weight history"><br><sub>Weight history</sub></td>
+    <td align="center"><img src="docs/screenshots/11-add-weight.jpg" width="200" alt="Add weight"><br><sub>Add weight</sub></td>
   </tr>
+</table>
+
+### Profile
+
+<table>
   <tr>
-    <td align="center"><img src="docs/screenshots/13-edit-activity.jpg" width="200" alt="Edit activity level"><br><sub>Edit activity level</sub></td>
-    <td></td>
-    <td></td>
-    <td></td>
+    <td align="center"><img src="docs/screenshots/12-profile.jpg" width="200" alt="Profile"><br><sub>Profile</sub></td>
+    <td align="center"><img src="docs/screenshots/13-edit-physical.jpg" width="200" alt="Edit physical data"><br><sub>Edit physical data</sub></td>
+    <td align="center"><img src="docs/screenshots/14-edit-goal.jpg" width="200" alt="Edit goal"><br><sub>Edit goal</sub></td>
+    <td align="center"><img src="docs/screenshots/15-edit-activity.jpg" width="200" alt="Edit activity level"><br><sub>Edit activity level</sub></td>
   </tr>
 </table>
 
