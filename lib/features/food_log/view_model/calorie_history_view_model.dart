@@ -40,7 +40,9 @@ class CalorieHistoryViewModel extends ChangeNotifier {
     DateTime? today,
   }) : _meals = meals,
        today = today ?? DateTime.now(),
-       focusedDay = today ?? DateTime.now();
+       focusedDay = today ?? DateTime.now() {
+    _meals.addRefreshListener(reload);
+  }
 
   final MealRepository _meals;
   int calorieTarget;
@@ -161,5 +163,11 @@ class CalorieHistoryViewModel extends ChangeNotifier {
       value: '${formatEnergyNumber(summary.calories)} kkal',
       meta: '$prefix · ${summary.itemCount} item',
     );
+  }
+
+  @override
+  void dispose() {
+    _meals.removeRefreshListener(reload);
+    super.dispose();
   }
 }
