@@ -64,4 +64,54 @@ void main() {
     await store.close();
     await directory.delete(recursive: true);
   });
+
+  test('hapus di riwayat ikut mengosongkan Hari Ini', () async {
+    final directory = await Directory.systemTemp.createTemp('calorify-sync');
+    final path = '${directory.path}${Platform.pathSeparator}calorify.db';
+    final store = CalorieDatabase(path: path, factory: databaseFactoryFfi);
+    await store.open();
+    final today = DateTime(2026, 12, 13);
+    await store.meals.add(_meal('pagi', 'Nasi goreng', 450, today));
+    await store.meals.add(_meal('siang', 'Ayam', 1050, today));
+    final home = TodayViewModel(
+      meals: store.meals,
+      calorieTarget: 2007,
+      day: today,
+    );
+    final history = CalorieHistoryViewModel(
+      meals: store.meals,
+      calorieTarget: 2007,
+      today: today,
+    );
+    await home.reload();
+    await history.reload();
+
+    await history.removeMeal('pagi');
+
+    expect(home.eatenCalories, 1050);
+    expect(home.mealRows.first.calories, 0);
+    expect(history.dayTotalCalories, 1050);
+
+    await home.removeSession(MealSession.lunch);
+    expect(home.eatenCalories, 0);
+    expect(history.dayTotalCalories, 0);
+    expect(history.mealRows, isEmpty);
+
+    home.dispose();
+    history.dispose();
+    // Catatan baru tidak boleh menyentuh model yang sudah ditutup.
+    await store.meals.add(_meal('malam', 'Mie', 300, today));
+    await store.close();
+    await directory.delete(recursive: true);
+  });
+}
+
+MealEntry _meal(String id, String name, int calories, DateTime day) {
+  return MealEntry(
+    id: id,
+    name: name,
+    calories: calories,
+    eatenOn: day,
+    session: id == 'pagi' ? MealSession.breakfast : MealSession.lunch,
+  );
 }
