@@ -215,4 +215,4 @@ Portfolio: [anggapuspa.web.id](https://www.anggapuspa.web.id) · GitHub: [@Angga
 
 ## License
 
-This repository does not include a license file. Plus Jakarta Sans is distributed under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`).
+Released under the [MIT License](LICENSE). Plus Jakarta Sans is distributed under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`).
