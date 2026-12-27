@@ -28,7 +28,9 @@ class TodayViewModel extends ChangeNotifier {
     required this.calorieTarget,
     DateTime? day,
   }) : _meals = meals,
-       day = day ?? DateTime.now();
+       day = day ?? DateTime.now() {
+    _meals.addRefreshListener(reload);
+  }
 
   final MealRepository _meals;
   int calorieTarget;
@@ -70,5 +72,11 @@ class TodayViewModel extends ChangeNotifier {
   Future<void> removeSession(MealSession session) async {
     await _meals.removeOnDay(day, session);
     await reload();
+  }
+
+  @override
+  void dispose() {
+    _meals.removeRefreshListener(reload);
+    super.dispose();
   }
 }
