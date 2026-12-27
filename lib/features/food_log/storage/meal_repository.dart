@@ -33,6 +33,26 @@ class MealRepository {
   MealRepository(this._database);
 
   final Database _database;
+  final List<Future<void> Function()> _refreshListeners = [];
+
+  void addRefreshListener(Future<void> Function() refresh) {
+    final alreadyWatching = _refreshListeners.contains(refresh);
+    if (alreadyWatching) return;
+    _refreshListeners.add(refresh);
+  }
+
+  void removeRefreshListener(Future<void> Function() refresh) {
+    _refreshListeners.remove(refresh);
+  }
+
+  // Hari Ini dan Riwayat mendengar perubahan yang sama, jadi hapus di satu
+  // layar ikut mengubah angka di layar yang lain.
+  Future<void> _publishChange() async {
+    final listeners = List<Future<void> Function()>.of(_refreshListeners);
+    for (final refresh in listeners) {
+      await refresh();
+    }
+  }
 
   Future<void> add(MealEntry meal) async {
     final existing = await _database.query(
@@ -55,6 +75,7 @@ class MealRepository {
       mealEatenOnColumn: calendarDay(meal.eatenOn),
       mealSessionColumn: meal.session.storageKey,
     });
+    await _publishChange();
   }
 
   Future<void> remove(String id) async {
@@ -69,6 +90,7 @@ class MealRepository {
         'Diharapkan id yang sudah tercatat.',
       );
     }
+    await _publishChange();
   }
 
   Future<void> removeOnDay(DateTime day, MealSession session) async {
@@ -83,6 +105,7 @@ class MealRepository {
         'pada "${calendarDay(day)}". Diharapkan sesi yang sudah punya catatan.',
       );
     }
+    await _publishChange();
   }
 
   Future<List<MealEntry>> mealsOn(DateTime day) async {
