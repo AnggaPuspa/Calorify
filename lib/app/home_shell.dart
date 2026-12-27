@@ -1,4 +1,5 @@
 import 'package:calorify/app/calorie_database.dart';
+import 'package:calorify/app/home_routes.dart';
 import 'package:calorify/app/profile_edits.dart';
 import 'package:calorify/features/food_log/food_log.dart';
 import 'package:calorify/features/profile/profile.dart';
@@ -99,7 +100,7 @@ class _HomeShellState extends State<HomeShell> {
           return WeightPage(
             model: _weight,
             heightCm: _profile.profile?.heightCm,
-            onSeeAll: _openAllWeights,
+            onSeeAll: () => openAllWeights(context, _weight),
           );
         },
       );
@@ -109,8 +110,8 @@ class _HomeShellState extends State<HomeShell> {
       builder: (context, _) {
         return TodayPage(
           model: _today,
-          onHistory: _openHistory,
-          onSeeAll: _openHistory,
+          onHistory: () => openCalorieHistory(context, _history),
+          onSeeAll: () => openCalorieHistory(context, _history),
           onAddMeal: _openQuickAdd,
         );
       },
@@ -142,54 +143,22 @@ class _HomeShellState extends State<HomeShell> {
         );
       },
     );
-    if (openFullLog && mounted) await _openLogFoodPage(model);
+    if (openFullLog && mounted) await openLogFoodPage(context, model);
     await _today.reload();
-  }
-
-  Future<void> _openLogFoodPage(LogFoodViewModel model) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (routeContext) {
-          return LogFoodPage(
-            model: model,
-            onBack: () => Navigator.of(routeContext).pop(),
-          );
-        },
-      ),
-    );
-  }
-
-  Future<void> _openAllWeights() async {
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (routeContext) {
-          return AllWeightHistoryPage(
-            model: _weight,
-            onBack: () => Navigator.of(routeContext).pop(),
-          );
-        },
-      ),
-    );
-  }
-
-  Future<void> _openHistory() async {
-    await _history.showFocusedDay();
-    if (!mounted) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (routeContext) {
-          return CalorieHistoryPage(
-            model: _history,
-            onBack: () => Navigator.of(routeContext).pop(),
-          );
-        },
-      ),
-    );
   }
 
   void _selectTab(AppTab tab) {
     setState(() => _tab = tab);
     if (tab == AppTab.weight) _weight.reload();
     if (tab == AppTab.profile) _profile.reload();
+  }
+
+  @override
+  void dispose() {
+    _today.dispose();
+    _history.dispose();
+    _weight.dispose();
+    _profile.dispose();
+    super.dispose();
   }
 }
